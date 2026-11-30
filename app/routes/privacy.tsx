@@ -77,6 +77,9 @@ export default function Privacy() {
         <li>
           If you choose the Cloudflare option, the SSH connection travels inside a Cloudflare Tunnel that <em>you</em> set up in your own Cloudflare account, and the app sends your Access service token to Cloudflare to be let in. Cloudflare then handles that traffic under its agreement with you. We are not part of that connection.
         </li>
+        <li>
+          If you turn on notifications, the app gives your own host this phone's push token (from Apple, or Google on Android) and a name for the phone. Your host keeps it and its herdr-web sends the notifications through Apple's or Google's push service. A notification holds the agent's name and status. We never receive the token or the notifications.
+        </li>
         <li>The app does not contact any other server: not ours, not an analytics service, not an advertising network.</li>
       </ul>
 
@@ -133,6 +136,12 @@ export default function Privacy() {
         </li>
         <li>
           <strong>Face ID, Touch ID or fingerprint.</strong> Before the app reads your saved key, and to unlock the app if you turned the lock on. The check is done by the operating system. The app never sees or stores your face or fingerprint data; it only learns whether the check passed.
+        </li>
+        <li>
+          <strong>Notifications.</strong> Only if you turn them on in the app's settings. You can turn them off there or in your phone's settings.
+        </li>
+        <li>
+          <strong>Share sheet and widget.</strong> What you share to Sac Herd from another app goes to the agent you pick, on your own machine. The home-screen widget shows how many agents need you, from data kept on the phone.
         </li>
         <li>
           <strong>Network.</strong> To reach the host you entered.

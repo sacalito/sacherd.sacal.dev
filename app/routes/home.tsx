@@ -209,8 +209,8 @@ export default function Home() {
                 <span className="ico ico-yellow">
                   <IconBell />
                 </span>
-                <h3>Alerts when it matters</h3>
-                <p>A sound and a haptic tap when an agent needs you or finishes, while the app is open. Both can be turned off.</p>
+                <h3>Notifications when it matters</h3>
+                <p>A push notification the moment an agent needs you or finishes, even with the app closed. Approve, deny or reply right from it. Sent by herdr-web on your own host. Plus a widget with who needs you.</p>
               </article>
 
               <article className="card span-6 reveal">
