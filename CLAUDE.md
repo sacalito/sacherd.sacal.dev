@@ -1,7 +1,8 @@
 # sacherd.sacal.dev
 
 The public website of **Sac Herd** (the app: `~/github/sacalito/herdr-app`), live at https://sacherd.sacal.dev.
-A static marketing site: landing page, privacy policy, support, terms, 404. No data, no bindings, no secrets.
+A static marketing site: landing page, privacy policy, support, terms, 404. Plus `/updates`: the app's over-the-air
+update server (below), the only part with a binding (R2) and secrets.
 
 ## Rules
 - 🚨 **Public repo: nothing private.** No emails, IPs, private hostnames, tokens or personal notes. Contact is
@@ -23,7 +24,8 @@ custom domain `sacherd.sacal.dev`.
 | `app/components/` | `chrome.tsx` (header, footer, download buttons, phone frame, text page layout), `icons.tsx`, `not-found.tsx` |
 | `app/app.css` | All styles. Colors are tokens on `:root`: the app's atom-one-dark, and its paper theme under `prefers-color-scheme: light` |
 | `public/` | `shots/*.webp` (app screenshots, 780 px wide, demo data), `cat.webp` + icons (from herdr-app `assets/icon.png`), `og.png` (1200x630), `robots.txt`, `sitemap.xml`, `site.webmanifest` |
-| `workers/app.ts` | The Worker: React Router handler + security headers |
+| `workers/app.ts` | The Worker: `/updates/*` -> `workers/ota.ts`, the rest -> React Router; security headers on all |
+| `workers/ota.ts` | OTA update server (expo-updates protocol v1) on R2 bucket `sacherd-updates` |
 | `scripts/deploy.sh` | Deploy (below) |
 
 ## Run, check, deploy
@@ -43,3 +45,17 @@ token file named in `CF_TOKEN_FILE`, or wrangler's saved login (`npx wrangler lo
 - **New page:** add the route file, list it in `app/routes.ts` and in `public/sitemap.xml`, use `pageMeta()`.
 - **New screenshot:** 780 px wide WebP in `public/shots/`, shown with `<Phone shot="name" h={height} />`.
 - **New app icon:** regenerate `public/cat.webp` (360), `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (180), `favicon.ico` and `og.png`.
+
+## OTA updates (`/updates`, `workers/ota.ts`)
+The Sac Herd app's JS updates, self-hosted (no EAS). App side, runtimes, publishing and rollback: herdr-app `CLAUDE.md` -> OTA updates.
+- Endpoints: `GET /updates/manifest` (expo-updates protocol v1, multipart, signed RSA-SHA256 keyid `main`:
+  the newest update, `noUpdateAvailable` or `rollBackToEmbedded`), `GET|HEAD /updates/assets/<sha256>`
+  (immutable). Bearer `OTA_PUBLISH_TOKEN`: `PUT /updates/assets/<sha256>?ext=`, `POST /updates/publish`,
+  `POST /updates/rollback`, `POST|GET /updates/runtime`, `GET /updates/history`. Details at the top of `workers/ota.ts`.
+- R2 `sacherd-updates`: `assets/<sha256>` (content-addressed, never changed), `updates/<channel>/<platform>/<runtime>/<time>_<id>.json`
+  (history), `pointers/<channel>/<platform>/<runtime>.json` (what is served; written last = atomic), `runtimes/<platform>/<runtime>.json`
+  (a native build exists). Nothing is ever deleted.
+- Secrets (`npx wrangler secret put`): `OTA_SIGNING_KEY` (PEM, PKCS#1 or PKCS#8; matches the app's `certs/certificate.pem`)
+  and `OTA_PUBLISH_TOKEN`. Neither set = manifests fail with 500 when the app asks for a signature / publishing answers 503.
+- Privacy: nothing about the phones is logged or stored; observability stays off. Keep `app/routes/privacy.tsx` true to this.
+- Local test: `npm run build && npx wrangler dev --local --env-file <file with both secrets>` (local R2 simulation).

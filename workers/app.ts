@@ -1,7 +1,8 @@
 import { createRequestHandler } from "react-router";
+import { handleOta, type OtaEnv } from "./ota";
 
-// The Worker: static files come from the assets (build/client), everything else is the React Router app.
-// No bindings, no data: this is a static marketing site.
+// The Worker: static files come from the assets (build/client), /updates/* is the app's over-the-air
+// update server (workers/ota.ts, R2 binding UPDATES), everything else is the React Router app.
 
 const requestHandler = createRequestHandler(
   () => import("virtual:react-router/server-build"),
@@ -17,8 +18,8 @@ const SECURITY: Record<string, string> = {
 };
 
 export default {
-  async fetch(request) {
-    const response = await requestHandler(request);
+  async fetch(request, env) {
+    const response = (await handleOta(request, env as OtaEnv)) ?? (await requestHandler(request));
     const out = new Response(response.body, response);
     for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);
     return out;

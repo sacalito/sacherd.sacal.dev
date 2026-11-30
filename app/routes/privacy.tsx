@@ -6,7 +6,7 @@ import { ISSUES_URL, POLICY_DATE, POLICY_DATE_TEXT, PUBLISHER, SOURCE_URL, UNOFF
 export function meta() {
   return pageMeta({
     title: "Privacy policy · Sac Herd",
-    description: "Sac Herd collects no data. No accounts, no analytics, no tracking, no servers of ours. Your keys and settings stay on your phone.",
+    description: "Sac Herd collects no data. No accounts, no analytics, no tracking, nothing about you sent to us. Your keys and settings stay on your phone.",
     path: "/privacy",
   });
 }
@@ -65,12 +65,12 @@ export default function Privacy() {
 
       <h2 id="collect">What we collect</h2>
       <p>
-        <strong>Nothing.</strong> The app has no backend. It contains no analytics, no advertising and no tracking code, and it does not create an account for you. We cannot see your hosts, your keys, your files, your conversations with coding agents or how you use the app.
+        <strong>Nothing.</strong> The app has no backend (it asks this website only for app updates, below). It contains no analytics, no advertising and no tracking code, and it does not create an account for you. We cannot see your hosts, your keys, your files, your conversations with coding agents or how you use the app.
       </p>
 
       <h2 id="network">What the app sends over the network</h2>
       <p>
-        The app makes one kind of connection: the SSH connection you set up, from your phone to the host you entered. Everything you see in the app (machines, spaces, agent conversations, terminal output, files) comes from your own machines over that connection, and everything you send (messages, keystrokes, files) goes to them.
+        The app's one real connection is the SSH connection you set up, from your phone to the host you entered. Everything you see in the app (machines, spaces, agent conversations, terminal output, files) comes from your own machines over that connection, and everything you send (messages, keystrokes, files) goes to them.
       </p>
       <ul>
         <li>The connection is encrypted by SSH and signed with your own key.</li>
@@ -80,7 +80,10 @@ export default function Privacy() {
         <li>
           If you turn on notifications, the app gives your own host this phone's push token (from Apple, or Google on Android) and a name for the phone. Your host keeps it and its herdr-web sends the notifications through Apple's or Google's push service. A notification holds the agent's name and status. We never receive the token or the notifications.
         </li>
-        <li>The app does not contact any other server: not ours, not an analytics service, not an advertising network.</li>
+        <li>
+          App updates: when it starts (or when you tap Check for updates) the app asks this website, sacherd.sacal.dev, whether a newer version of its code exists, and downloads it if so. The request carries only what every Expo update client sends: the platform (iOS or Android), the app's runtime version and the id of the code it runs. Nothing about you, your hosts or how you use the app. We do not log or store these requests; like any website, Cloudflare (which hosts it) sees your IP address to answer them.
+        </li>
+        <li>The app does not contact any other server: no analytics service, no advertising network.</li>
       </ul>
 
       <h2 id="stored">What is stored on your phone</h2>

@@ -7,6 +7,9 @@
 
   "routes": [{ "pattern": "sacherd.sacal.dev", "custom_domain": true }],
 
+  // Over-the-air updates of the app (workers/ota.ts). Secrets: OTA_SIGNING_KEY, OTA_PUBLISH_TOKEN.
+  "r2_buckets": [{ "binding": "UPDATES", "bucket_name": "sacherd-updates" }],
+
   "observability": { "enabled": false },
   "upload_source_maps": true
 }
