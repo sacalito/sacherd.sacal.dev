@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sacherd-sacal-dev",
+  "main": "./workers/app.ts",
+  "compatibility_date": "2026-11-01",
+  "account_id": "0a0d38a8cd8c68c5e0446058cb7c7cd5",
+
+  "routes": [{ "pattern": "sacherd.sacal.dev", "custom_domain": true }],
+
+  "observability": { "enabled": false },
+  "upload_source_maps": true
+}

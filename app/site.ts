@@ -1,0 +1,44 @@
+// Every link and fact the pages share. Change a URL here, nowhere else.
+
+export const SITE_URL = "https://sacherd.sacal.dev";
+export const SITE_NAME = "Sac Herd";
+export const TAGLINE = "Your coding agents, in your pocket.";
+
+/** The App Store link (the app is unlisted: link only). Empty = the App Store button is hidden. */
+export const APP_STORE_URL = "";
+export const APK_URL = "https://github.com/sacalito/herdr-app/releases/latest";
+export const SOURCE_URL = "https://github.com/sacalito/herdr-app";
+export const ISSUES_URL = "https://github.com/sacalito/herdr-app/issues";
+export const NEW_ISSUE_URL = "https://github.com/sacalito/herdr-app/issues/new";
+export const LICENSE_URL = "https://github.com/sacalito/herdr-app/blob/main/LICENSE";
+export const HERDR_CORE_URL = "https://herdr.dev/core";
+
+export const PUBLISHER = "MB Smart Filtering LLC";
+export const UNOFFICIAL = "Unofficial. Not made by or affiliated with the Herdr team. Herdr, its name and logo belong to them.";
+export const POLICY_DATE = "2026-11-30";
+export const POLICY_DATE_TEXT = "November 30, 2026";
+
+const OG_IMAGE = `${SITE_URL}/og.png`;
+
+/** <title>, description, canonical and the Open Graph / Twitter tags of one page. */
+export function pageMeta({ title, description, path, noindex }: { title: string; description: string; path: string; noindex?: boolean }) {
+  const url = `${SITE_URL}${path}`;
+  return [
+    { title },
+    { name: "description", content: description },
+    ...(noindex ? [{ name: "robots", content: "noindex" }] : [{ tagName: "link", rel: "canonical", href: url }]),
+    { property: "og:type", content: "website" },
+    { property: "og:site_name", content: SITE_NAME },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
+    { property: "og:url", content: url },
+    { property: "og:image", content: OG_IMAGE },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: "Sac Herd: the grey kitten mascot next to the app's chat view of a coding agent." },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: OG_IMAGE },
+  ];
+}

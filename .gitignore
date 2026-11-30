@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars*
+.mf
+*.tsbuildinfo
+
+# React Router: generated on every build
+/.react-router/
+/build/
+worker-configuration.d.ts
