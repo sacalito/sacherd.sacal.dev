@@ -113,6 +113,11 @@ export default function Privacy() {
               <td>So the app looks and behaves the way you left it</td>
             </tr>
             <tr>
+              <td>Copies of your agent conversations, messages waiting to be sent, prompt history and snippets</td>
+              <td>The app's private storage on the phone, per host</td>
+              <td>So a chat opens at once, works without a connection, and nothing you write is lost</td>
+            </tr>
+            <tr>
               <td>Files you choose to save or open from your machines</td>
               <td>The folder you pick, or the app's temporary storage</td>
               <td>Because you asked for the file</td>
@@ -120,7 +125,7 @@ export default function Privacy() {
           </tbody>
         </table>
       </div>
-      <p>None of this is sent to us or to anyone else. If your phone backs itself up (iCloud, Google), the system decides what goes into that backup under your own account; the secrets in the Keychain and Keystore are stored for this device only.</p>
+      <p>None of this is sent to us or to anyone else. If your phone backs itself up (iCloud, Google), the system decides what goes into that backup under your own account; the secrets in the Keychain and Keystore are stored for this device only and are never part of a backup.</p>
 
       <h2 id="permissions">What the app can access on your phone</h2>
       <p>The app asks for access only at the moment you use the feature, and only to do what you asked.</p>
@@ -172,7 +177,7 @@ export default function Privacy() {
       <p>Everything the app keeps is on your phone, so you are the one who deletes it:</p>
       <ul>
         <li>
-          <strong>One host:</strong> delete it in the app (Settings, then the host list). Its key and token are removed from the Keychain or Keystore.
+          <strong>One host:</strong> delete it in the app (Settings, then the host list). Its key and token are removed from the Keychain or Keystore, and its conversation copies, unsent messages and downloaded files are deleted.
         </li>
         <li>
           <strong>Everything:</strong> uninstall the app.

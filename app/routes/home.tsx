@@ -18,10 +18,12 @@ const CHAT = [
   { shot: "chat-diff", h: 1695, title: "Real diffs, real context", text: "Every edit is a line diff with an Open file button. The header shows the model, how full the context is and the permission mode. Tap to switch either.", alt: "Chat view of a finished agent: a diff of CheckoutForm.tsx with Open file, the test run, the summary and the todo list." },
   { shot: "chat-slash", h: 1688, title: "The / menu knows your machine", text: "Type / for that machine's own commands and skills. /resume opens a session picker, /model a model picker, and /clear is instant.", alt: "Chat view: a question with several checkboxes, and the slash menu listing /clear, /compact, /resume, /model and /review." },
   { shot: "chat-stop", h: 1688, title: "Stop, or change its mind", text: "Stop the agent, or type and tap Stop and send this instead. Type @ to complete a file or folder from the project.", alt: "Chat view of a working agent: the button 'Stop and send this instead' and a list of folders and files completing 'check @src/'." },
-  { shot: "chat-search", h: 1688, title: "Search everything it said", text: "Search inside one chat, or across every agent on every machine, and jump straight to the message.", alt: "Search all agents: results for 'rate' across several conversations, with the match highlighted." },
+  { shot: "chat-search", h: 1688, title: "Search everything it said", text: "Search inside one chat, or across every agent on every machine, and jump straight to the message. What is on your phone answers first, even offline.", alt: "Search all agents: results for 'rate' across several conversations, with the match highlighted." },
 ] as const;
 
 const CHAT_MORE = [
+  { title: "Opens instantly", text: "Each conversation is kept on your phone. A chat opens from that copy at once, and only what the agent wrote since comes over the wire." },
+  { title: "Write without signal", text: "No connection? Your message waits on the phone and goes out when you are back online. Nothing is sent twice." },
   { title: "Prompt history and snippets", text: "Send an earlier prompt again, or keep the ones you use every day one tap away." },
   { title: "Photos and videos", text: "Pick them from your library. Big uploads show their progress and land on the agent's machine." },
   { title: "Paste what you copied", text: "Copied an image on the phone? Paste it straight into the message." },
@@ -292,7 +294,7 @@ export default function Home() {
                   <IconBell />
                 </span>
                 <h3>Notifications when it matters</h3>
-                <p>A push notification the moment an agent needs you or finishes, even with the app closed. Approve, deny or reply right from it. Sent by <a href={HERDR_WEB_URL}>herdr-web</a> on your own host.</p>
+                <p>A push notification the moment an agent needs you or finishes, even with the app closed. Approve, deny or reply right from it; a button only acts on the question it was sent for. Sent by <a href={HERDR_WEB_URL}>herdr-web</a> on your own host.</p>
               </article>
 
             </div>
