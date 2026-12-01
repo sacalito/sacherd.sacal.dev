@@ -7,7 +7,7 @@ export function meta() {
   return pageMeta({
     title: "Sac Herd · Your coding agents, in your pocket",
     description:
-      "Sac Herd is a native iPhone, iPad and Android app for herdr-core. Chat with Claude Code and Codex, answer permission prompts, start new agents, open the live terminal and your files, and get a push when one needs you. Over SSH with your own key.",
+      "Sac Herd is a native iPhone, iPad, Mac and Android app for herdr-core. Chat with Claude Code and Codex, answer permission prompts, start new agents, open the live terminal and your files, and get a push when one needs you. Over SSH with your own key.",
     path: "/",
   });
 }
@@ -35,7 +35,7 @@ const MORE = [
   { title: "Share from any app", text: "Send text, a link, a photo or a file to an agent from the share sheet of any app." },
   { title: "Widget and Live Activity", text: "Who needs you and who is working, on the home screen and the lock screen." },
   { title: "Back where you were", text: "The app opens on the last screen right away and reconnects by itself after the phone slept." },
-  { title: "Updates by themselves", text: "Improvements to the app arrive over the air on iPhone and Android. No store visit." },
+  { title: "Updates by themselves", text: "Improvements to the app arrive over the air on iPhone, iPad, Mac and Android. No store visit." },
 ] as const;
 
 const THEMES = [
@@ -118,7 +118,7 @@ export default function Home() {
             <div className="hero-copy">
               <img className="hero-cat" src="/cat.webp" width={96} height={96} alt="The Sac Herd mascot: a grey kitten with a purple collar and a terminal prompt tag." />
               <p className="eyebrow">
-                <span className="dot dot-green" /> Sac Herd for iPhone, iPad and Android
+                <span className="dot dot-green" /> Sac Herd for iPhone, iPad, Mac and Android
               </p>
               <h1>
                 Your coding agents, <span className="accent">in your pocket.</span>
@@ -256,8 +256,8 @@ export default function Home() {
                   <span className="ico ico-purple">
                     <IconLaptop />
                   </span>
-                  <h3>Made for iPad</h3>
-                  <p>Spaces and agents in a sidebar, the chat or terminal beside it, resizable with Stage Manager. With a keyboard attached, the shortcuts you expect:</p>
+                  <h3>Made for iPad and Mac</h3>
+                  <p>Spaces and agents in a sidebar, the chat or terminal beside it, resizable with Stage Manager. The same app runs in a window on any Mac with Apple silicon (M1 or newer). With a keyboard, the shortcuts you expect:</p>
                   <ul className="tags tags-keys">
                     {KEYS.map(([k, what]) => (
                       <li key={k}>
@@ -484,7 +484,7 @@ export default function Home() {
               <div className="cta-notes">
                 {APP_STORE_URL === "" && (
                   <p>
-                    <b>iPhone and iPad:</b> the App Store release is on its way. The link will appear here.
+                    <b>iPhone, iPad and Mac:</b> the App Store release is on its way. The link will appear here.
                   </p>
                 )}
                 <details>

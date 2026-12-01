@@ -71,6 +71,11 @@ export default function Support() {
             Yes. On the first screen, tap <strong>Try the demo</strong>. It opens a made-up host with sample machines, agents and files. Nothing in the demo touches the network.
           </p>
         </Q>
+        <Q id="mac" q="Does it run on a Mac?">
+          <p>
+            Yes, on any Mac with Apple silicon (M1 or newer). It is the iPad app, from the same App Store listing, in a resizable window. Intel Macs cannot run it. Taking a photo and the Live Activity are iPhone and iPad only.
+          </p>
+        </Q>
         <Q id="core" q="What do I need on the host?">
           <p>
             <a href={HERDR_CORE_URL}>herdr-core</a>, with your machines added to it, and an SSH server. Sac Herd is only a client: it does not install anything on your machines. The <Link to="/#start">get started</Link> steps walk through it.
@@ -88,7 +93,7 @@ export default function Support() {
             Tap <strong>Open the key screen</strong> and paste, pick or generate a key again. If you generate a new one, add its new line to <code>~/.ssh/authorized_keys</code> and remove the old line.
           </p>
         </Q>
-        <Q id="rsa" q="My RSA key does not work on iPhone or iPad">
+        <Q id="rsa" q="My RSA key does not work on iPhone, iPad or Mac">
           <p>
             On iOS the app can only sign with the old <code>ssh-rsa</code> (SHA-1) method for RSA keys, and current OpenSSH servers refuse that by default. Use an <strong>ed25519</strong> key instead. The simplest way is to let the app generate one: Add a host, SSH key, Generate. On Android, RSA keys work.
           </p>
