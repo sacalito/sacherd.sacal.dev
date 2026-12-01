@@ -533,6 +533,7 @@ h1 .accent {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(20px, 3vw, 40px);
+  row-gap: clamp(44px, 6vw, 72px);
 }
 
 .chat-item {
@@ -568,6 +569,103 @@ h1 .accent {
   font-size: 0.98rem;
   line-height: 1.55;
   text-wrap: pretty;
+}
+
+/* A quiet table of smaller features: hairlines between cells, no card per item. */
+.specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: clamp(40px, 6vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border);
+  background: var(--border);
+  overflow: hidden;
+}
+
+.specs li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 20px 22px;
+  background: var(--canvas);
+}
+
+.specs-on-alt {
+  margin-block: 16px;
+}
+
+.specs-on-alt li {
+  background: var(--surface);
+}
+
+.specs h3 {
+  font-size: 1rem;
+}
+
+.specs p {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.swatches span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+}
+
+.swatches i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--hover);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+kbd {
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.card-shot .card-text {
+  flex: 1;
+}
+
+.card-img-wide {
+  height: auto;
+  max-height: 300px;
 }
 
 /* ---------- features ---------- */
@@ -1286,8 +1384,8 @@ th {
   .hero-in { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .hero-copy { align-items: center; text-align: center; }
   .hero-copy .actions, .facts { justify-content: center; }
-  .span-4 { grid-column: span 6; }
-  .bento > .span-4:nth-of-type(5) { grid-column: span 12; }
+  .span-4 { grid-column: span 12; }
+  .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow { grid-template-columns: minmax(0, 1fr); max-width: 420px; margin-inline: auto; }
   .node { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; row-gap: 2px; align-items: center; padding: 18px; }
   .node .ico { grid-row: span 2; }
@@ -1319,6 +1417,9 @@ th {
   .chat-item .phone img { border-radius: 32px; }
   .span-4, .span-6 { grid-column: span 12; }
   .card-img { height: 250px; }
+  .card-img-wide { height: auto; }
+  .specs { grid-template-columns: minmax(0, 1fr); }
+  .chat-row { row-gap: 0; }
   .foot-in { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 40px 28px; }
   .prose .summary-box { grid-template-columns: minmax(0, 1fr); }
   .step { padding: 20px 18px; gap: 14px; }

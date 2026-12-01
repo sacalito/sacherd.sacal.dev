@@ -34,3 +34,4 @@ export function IconApple({ size = 20 }: { size?: number }) {
     </svg>
   );
 }
+export const IconPlus = make(<><path d="M5 12h14" /><path d="M12 5v14" /></>);

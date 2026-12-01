@@ -1,21 +1,57 @@
 import { Link } from "react-router";
 import { Downloads, Phone, Shell } from "../components/chrome";
-import { IconBell, IconChat, IconCloud, IconCode, IconDirect, IconFace, IconFolder, IconGrid, IconKey, IconLaptop, IconOut, IconPhone, IconServer, IconTerminal } from "../components/icons";
+import { IconBell, IconChat, IconCloud, IconCode, IconDirect, IconFace, IconFolder, IconGrid, IconKey, IconLaptop, IconOut, IconPhone, IconPlus, IconServer, IconTerminal } from "../components/icons";
 import { APK_URL, APP_STORE_URL, HERDR_CORE_URL, SOURCE_URL, TAGLINE, UNOFFICIAL, pageMeta } from "../site";
 
 export function meta() {
   return pageMeta({
     title: "Sac Herd · Your coding agents, in your pocket",
     description:
-      "Sac Herd is a native iPhone, iPad and Android app for herdr-core. Chat with Claude Code and Codex, answer permission prompts, open the live terminal and your files, over SSH with your own key. No server in between.",
+      "Sac Herd is a native iPhone, iPad and Android app for herdr-core. Chat with Claude Code and Codex, answer permission prompts, start new agents, open the live terminal and your files, and get a push when one needs you. Over SSH with your own key.",
     path: "/",
   });
 }
 
 const CHAT = [
-  { shot: "chat-needs-you", title: "Answer with a tap", text: "When an agent asks before it runs a command, the question and its choices are right there. Pick one, or tell it what to do instead.", alt: "Chat view: Claude Code asks 'Do you want to run this command?' with the choices Yes, Yes and don't ask again, and No." },
-  { shot: "chat-working", title: "See the work, not the scrollback", text: "Tool calls, todo lists and thinking fold into tidy rows. Open the one you care about and skip the rest.", alt: "Chat view of a working agent: a Read call, a todo list with two tasks checked, two Write calls and the agent's own words." },
-  { shot: "chat-done", title: "Send the next message", text: "Type the next task, queue one while it works, or paste a screenshot from your phone. It lands on the machine as a file the agent can open.", alt: "Chat view of a finished agent: a code block, the user's message 'Now add a test for the 429 response' and the reply." },
+  { shot: "chat-prompt", h: 1695, title: "Answer with a tap", text: "When an agent asks before it runs a command, the question and its choices are right there. Pick one, or tell it what to do instead.", alt: "Chat view: Claude Code asks 'Do you want to run this command?' with the choices Yes, Yes and don't ask again, and No." },
+  { shot: "chat-live", h: 1688, title: "Watch it work, live", text: "A live line shows what it is doing right now, and the answer appears as it is written. Sub-agents report their steps, and the todo list stays pinned above the keyboard.", alt: "Chat view of a working agent: tool calls, a sub-agent with 14 steps, a live working line with time and tokens, and a todo strip at 2 of 4." },
+  { shot: "chat-diff", h: 1695, title: "Real diffs, real context", text: "Every edit is a line diff with an Open file button. The header shows the model, how full the context is and the permission mode. Tap to switch either.", alt: "Chat view of a finished agent: a diff of CheckoutForm.tsx with Open file, the test run, the summary and the todo list." },
+  { shot: "chat-slash", h: 1688, title: "The / menu knows your machine", text: "Type / for that machine's own commands and skills. /resume opens a session picker, /model a model picker, and /clear is instant.", alt: "Chat view: a question with several checkboxes, and the slash menu listing /clear, /compact, /resume, /model and /review." },
+  { shot: "chat-stop", h: 1688, title: "Stop, or change its mind", text: "Stop the agent, or type and tap Stop and send this instead. Type @ to complete a file or folder from the project.", alt: "Chat view of a working agent: the button 'Stop and send this instead' and a list of folders and files completing 'check @src/'." },
+  { shot: "chat-search", h: 1688, title: "Search everything it said", text: "Search inside one chat, or across every agent on every machine, and jump straight to the message.", alt: "Search all agents: results for 'rate' across several conversations, with the match highlighted." },
+] as const;
+
+const CHAT_MORE = [
+  { title: "Prompt history and snippets", text: "Send an earlier prompt again, or keep the ones you use every day one tap away." },
+  { title: "Photos and videos", text: "Pick them from your library. Big uploads show their progress and land on the agent's machine." },
+  { title: "Paste what you copied", text: "Copied an image on the phone? Paste it straight into the message." },
+  { title: "Images, full screen", text: "Tap any image in the chat to open it full screen and zoom in." },
+  { title: "Queue the next one", text: "Type while it works. Your message is sent when the agent is ready for it." },
+  { title: "Copy, quote, retry", text: "Long-press a message to copy it, share it, quote it or send the prompt again." },
+] as const;
+
+const MORE = [
+  { title: "Several hosts at once", text: "Home, work, a client. Stay connected to all of them and see every agent in one list." },
+  { title: "Share from any app", text: "Send text, a link, a photo or a file to an agent from the share sheet of any app." },
+  { title: "Widget and Live Activity", text: "Who needs you and who is working, on the home screen and the lock screen." },
+  { title: "Back where you were", text: "The app opens on the last screen right away and reconnects by itself after the phone slept." },
+  { title: "Updates by themselves", text: "Improvements to the app arrive over the air on iPhone and Android. No store visit." },
+] as const;
+
+const THEMES = [
+  { name: "Atom One Dark", bg: "#21252b", fg: "#61afef" },
+  { name: "Graphite", bg: "#17191d", fg: "#96b2d7" },
+  { name: "Ink", bg: "#111720", fg: "#91b6ee" },
+  { name: "Moss", bg: "#151c19", fg: "#99b9cd" },
+  { name: "Paper", bg: "#ffffff", fg: "#1f62d0" },
+] as const;
+
+const TERMINAL_TAGS = ["Key bar with your own macros", "Search the scrollback", "Copy the last output", "View only", "Pinch to zoom", "Last terminals kept alive"] as const;
+const KEYS = [
+  ["⌘1…9", "switch terminal"],
+  ["⌘T", "new tab"],
+  ["⌘F", "search"],
+  ["⌘K", "clear"],
 ] as const;
 
 const STEPS = [
@@ -105,8 +141,8 @@ export default function Home() {
             </div>
 
             <div className="hero-art">
-              <Phone className="phone-back" shot="chat-working" alt="" eager />
-              <Phone className="phone-front" shot="chat-needs-you" alt="Sac Herd's chat view on a phone: an agent adding rate limiting asks to run a migration and waits for the answer." eager />
+              <Phone className="phone-back" shot="chat-live" alt="" eager />
+              <Phone className="phone-front" shot="chat-prompt" h={1695} alt="Sac Herd's chat view on a phone: an agent adding rate limiting asks to run a migration and waits for the answer." eager />
               <div className="chip chip-a" aria-hidden="true">
                 <span className="dot dot-red" />
                 <span>
@@ -139,10 +175,10 @@ export default function Home() {
                 A coding agent lives in a terminal, and a terminal on a phone is hard work. Sac Herd reads the agent's own transcript on its machine and shows it as a chat: your messages, its answers, and every tool call in between.
               </p>
             </div>
-            <div className="chat-row" tabIndex={0} role="group" aria-label="Three screenshots of the chat view">
+            <div className="chat-row" tabIndex={0} role="group" aria-label="Six screenshots of the chat view">
               {CHAT.map((c, i) => (
                 <figure className="chat-item reveal" key={c.shot} style={{ "--i": i } as React.CSSProperties}>
-                  <Phone shot={c.shot} alt={c.alt} />
+                  <Phone shot={c.shot} h={c.h} alt={c.alt} />
                   <figcaption>
                     <h3>{c.title}</h3>
                     <p>{c.text}</p>
@@ -150,6 +186,14 @@ export default function Home() {
                 </figure>
               ))}
             </div>
+            <ul className="specs reveal" aria-label="More in the chat">
+              {CHAT_MORE.map((m) => (
+                <li key={m.title}>
+                  <h3>{m.title}</h3>
+                  <p>{m.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -168,11 +212,11 @@ export default function Home() {
                   <span className="ico ico-red">
                     <IconGrid />
                   </span>
-                  <h3>Agents first, sorted by who needs you</h3>
-                  <p>The home screen lists every agent on every machine: the ones waiting for you on top, then working, done and idle. Switch to Spaces to see each machine with its load, branches and tabs.</p>
+                  <h3>Your spaces, then who needs you</h3>
+                  <p>The home screen opens on your spaces, machine by machine, with load, branches and tabs. Drag them into the order you like. Below, a list you can fold away shows every agent, the ones waiting for you first.</p>
                 </div>
                 <div className="card-img">
-                  <img src="/shots/agents.webp" width={780} height={1588} alt="Home screen: one agent needs you, two are working, two are done, two are idle." loading="lazy" decoding="async" />
+                  <img src="/shots/home.webp" width={780} height={1182} alt="Home screen: spaces grouped by machine with a Reorder button, then the agents list starting with the ones that need you." loading="lazy" decoding="async" />
                 </div>
               </article>
 
@@ -189,12 +233,50 @@ export default function Home() {
                 </div>
               </article>
 
+              <article className="card card-shot span-6 reveal">
+                <div className="card-text">
+                  <span className="ico ico-green">
+                    <IconTerminal />
+                  </span>
+                  <h3>The live terminal, too</h3>
+                  <p>One tap from the chat to the real pane, colours and all. It can look without touching: view only never resizes the terminal on your desk.</p>
+                  <ul className="tags">
+                    {TERMINAL_TAGS.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="card-img">
+                  <img src="/shots/terminal.webp" width={780} height={1005} alt="Terminal view: a Claude Code session in the live terminal, with the Chat and Terminal switch above it." loading="lazy" decoding="async" />
+                </div>
+              </article>
+
+              <article className="card card-shot span-6 reveal">
+                <div className="card-text">
+                  <span className="ico ico-purple">
+                    <IconLaptop />
+                  </span>
+                  <h3>Made for iPad</h3>
+                  <p>Spaces and agents in a sidebar, the chat or terminal beside it, resizable with Stage Manager. With a keyboard attached, the shortcuts you expect:</p>
+                  <ul className="tags tags-keys">
+                    {KEYS.map(([k, what]) => (
+                      <li key={k}>
+                        <kbd>{k}</kbd> {what}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="card-img card-img-wide">
+                  <img src="/shots/ipad.webp" width={1200} height={872} alt="Sac Herd on iPad: the sidebar with spaces and agents next to a chat with a diff and a todo list." loading="lazy" decoding="async" />
+                </div>
+              </article>
+
               <article className="card span-4 reveal">
                 <span className="ico ico-green">
-                  <IconTerminal />
+                  <IconPlus />
                 </span>
-                <h3>The live terminal, too</h3>
-                <p>One tap from the chat to the real pane, colours and all. Type, send keys, interrupt. For when the chat is not enough.</p>
+                <h3>Start a new agent</h3>
+                <p>Pick a machine, a space and a folder, then start Claude Code, resume a session, start Codex or open a plain shell. Give it its first prompt on the way in.</p>
               </article>
 
               <article className="card span-4 reveal">
@@ -202,7 +284,7 @@ export default function Home() {
                   <IconServer />
                 </span>
                 <h3>Spaces and machines</h3>
-                <p>Open a space to see its tabs and panes as they are laid out. Start a new tab, rename a machine, add another one.</p>
+                <p>Open a space to see its tabs and panes. Start a new tab, rename a machine, add another one.</p>
               </article>
 
               <article className="card span-4 reveal">
@@ -210,9 +292,32 @@ export default function Home() {
                   <IconBell />
                 </span>
                 <h3>Notifications when it matters</h3>
-                <p>A push notification the moment an agent needs you or finishes, even with the app closed. Approve, deny or reply right from it. Sent by herdr-web on your own host. Plus a widget with who needs you.</p>
+                <p>A push notification the moment an agent needs you or finishes, even with the app closed. Approve, deny or reply right from it. Sent by herdr-web on your own host.</p>
               </article>
 
+            </div>
+
+            <ul className="specs specs-on-alt reveal" aria-label="More features">
+              {MORE.map((m) => (
+                <li key={m.title}>
+                  <h3>{m.title}</h3>
+                  <p>{m.text}</p>
+                </li>
+              ))}
+              <li>
+                <h3>Five themes</h3>
+                <p>Atom One Dark by default, or follow the system.</p>
+                <span className="swatches" role="img" aria-label={THEMES.map((t) => t.name).join(", ")}>
+                  {THEMES.map((t) => (
+                    <span key={t.name} title={t.name} style={{ background: t.bg }}>
+                      <i style={{ background: t.fg }} />
+                    </span>
+                  ))}
+                </span>
+              </li>
+            </ul>
+
+            <div className="bento">
               <article className="card span-6 reveal">
                 <span className="ico ico-blue">
                   <IconFace />
@@ -226,7 +331,7 @@ export default function Home() {
                   <IconDirect />
                 </span>
                 <h3>No server in between</h3>
-                <p>The app has no backend, no account and no analytics. The only connection it makes is your SSH session to your own host. The code is open, so you can check.</p>
+                <p>No backend, no account, no analytics. The app talks to your own host over SSH. The one other thing it does is ask this website for signed app updates, without sending anything about you. The code is open, so you can check.</p>
               </article>
             </div>
           </div>
@@ -347,9 +452,12 @@ export default function Home() {
                     </li>
                     <li>Open the downloaded file. Android asks whether your browser may install apps: allow it for this install.</li>
                     <li>
-                      Tap <b>Install</b>. Updates work the same way: install the newer APK over the old one and your hosts stay.
+                      Tap <b>Install</b>.
                     </li>
                   </ol>
+                  <p>
+                    <b>Updates:</b> most improvements arrive by themselves, over the air. When a new APK is needed, the app shows <b>Update available</b> on its home screen. Install it over the old one and your hosts stay.
+                  </p>
                   <p>Needs Android 8 or newer. The APK is signed with the same key on every release.</p>
                 </details>
                 <p>
