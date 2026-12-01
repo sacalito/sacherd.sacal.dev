@@ -23,6 +23,9 @@ export function Header() {
           <Link className="nav-wide" to="/#connect">
             How it connects
           </Link>
+          <Link className="nav-wide" to="/#herdr-web">
+            herdr-web
+          </Link>
           <Link className="nav-wide" to="/#start">
             Get started
           </Link>
@@ -52,6 +55,7 @@ export function Footer() {
             <h2>App</h2>
             <Link to="/#download">Download</Link>
             <Link to="/#start">Get started</Link>
+            <Link to="/#herdr-web">Works with herdr-web</Link>
             <Link to="/support">Support</Link>
           </div>
           <div>

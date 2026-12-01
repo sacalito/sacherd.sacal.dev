@@ -1,6 +1,8 @@
 # sacherd.sacal.dev
 
 The public website of **Sac Herd** (the app: `~/github/sacalito/herdr-app`), live at https://sacherd.sacal.dev.
+The app and herdr-web (`~/github/sacalito/herdr-web`) are built to work together: the home page says so (section
+`#herdr-web`, link `HERDR_WEB_URL` in `app/site.ts`).
 A static marketing site: landing page, privacy policy, support, terms, 404. Plus `/updates`: the app's over-the-air
 update server (below), the only part with a binding (R2) and secrets.
 

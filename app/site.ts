@@ -12,6 +12,8 @@ export const ISSUES_URL = "https://github.com/sacalito/herdr-app/issues";
 export const NEW_ISSUE_URL = "https://github.com/sacalito/herdr-app/issues/new";
 export const LICENSE_URL = "https://github.com/sacalito/herdr-app/blob/main/LICENSE";
 export const HERDR_CORE_URL = "https://herdr.dev/core";
+/** herdr-web: the web UI built to work with the app (same hub, sends its push). */
+export const HERDR_WEB_URL = "https://github.com/sacalito/herdr-web";
 
 export const PUBLISHER = "MB Smart Filtering LLC";
 export const UNOFFICIAL = "Unofficial. Not made by or affiliated with the Herdr team. Herdr, its name and logo belong to them.";

@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { Downloads, Phone, Shell } from "../components/chrome";
 import { IconBell, IconChat, IconCloud, IconCode, IconDirect, IconFace, IconFolder, IconGrid, IconKey, IconLaptop, IconOut, IconPhone, IconPlus, IconServer, IconTerminal } from "../components/icons";
-import { APK_URL, APP_STORE_URL, HERDR_CORE_URL, SOURCE_URL, TAGLINE, UNOFFICIAL, pageMeta } from "../site";
+import { APK_URL, APP_STORE_URL, HERDR_CORE_URL, HERDR_WEB_URL, SOURCE_URL, TAGLINE, UNOFFICIAL, pageMeta } from "../site";
 
 export function meta() {
   return pageMeta({
@@ -292,7 +292,7 @@ export default function Home() {
                   <IconBell />
                 </span>
                 <h3>Notifications when it matters</h3>
-                <p>A push notification the moment an agent needs you or finishes, even with the app closed. Approve, deny or reply right from it. Sent by herdr-web on your own host.</p>
+                <p>A push notification the moment an agent needs you or finishes, even with the app closed. Approve, deny or reply right from it. Sent by <a href={HERDR_WEB_URL}>herdr-web</a> on your own host.</p>
               </article>
 
             </div>
@@ -402,8 +402,51 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Works with herdr-web */}
+        <section className="band band-alt" id="herdr-web">
+          <div className="wrap">
+            <div className="head reveal">
+              <p className="eyebrow">Works with herdr-web</p>
+              <h2>Built to work together</h2>
+              <p className="lead">
+                Sac Herd and <a href={HERDR_WEB_URL}>herdr-web</a>, the web UI for herdr-core, are made as a pair. Run herdr-web on your host and use both: the same machines, spaces, tabs and live terminals, in your browser and on your phone.
+              </p>
+            </div>
+            <div className="bento">
+              <article className="card span-4 reveal">
+                <span className="ico ico-green">
+                  <IconServer />
+                </span>
+                <h3>One host, two apps</h3>
+                <p>
+                  herdr-web runs herdr-core in Docker on your host. Point the app at it with the command <code>docker exec -i herdr-web herdr-core connect</code>.
+                </p>
+              </article>
+              <article className="card span-4 reveal">
+                <span className="ico ico-yellow">
+                  <IconBell />
+                </span>
+                <h3>Push comes from herdr-web</h3>
+                <p>The app gives your host its push token, and herdr-web sends the notification when an agent needs you or is done, even with the app closed.</p>
+              </article>
+              <article className="card span-4 reveal">
+                <span className="ico ico-purple">
+                  <IconLaptop />
+                </span>
+                <h3>Same look, either way</h3>
+                <p>The same themes, icons and layout in both. Each one also works alone; without herdr-web the app has no push.</p>
+              </article>
+            </div>
+            <p className="reveal" style={{ marginTop: 28, textAlign: "center" }}>
+              <a className="out" href={HERDR_WEB_URL}>
+                herdr-web on GitHub <IconOut size={14} />
+              </a>
+            </p>
+          </div>
+        </section>
+
         {/* Get started */}
-        <section className="band band-alt" id="start">
+        <section className="band" id="start">
           <div className="wrap start">
             <div className="head head-left reveal">
               <p className="eyebrow">Get started</p>
@@ -430,7 +473,7 @@ export default function Home() {
         </section>
 
         {/* Download */}
-        <section className="band" id="download">
+        <section className="band band-alt" id="download">
           <div className="wrap">
             <div className="cta reveal">
               <div className="cta-glow" aria-hidden="true" />

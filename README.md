@@ -1,7 +1,8 @@
 # sacherd.sacal.dev
 
 The website of [Sac Herd](https://github.com/sacalito/herdr-app), a native iOS, iPad and Android app for
-[herdr-core](https://herdr.dev/core): your coding agents, in your pocket.
+[herdr-core](https://herdr.dev/core): your coding agents, in your pocket. Built to work together with
+[herdr-web](https://github.com/sacalito/herdr-web), the web UI.
 
 Live at **https://sacherd.sacal.dev**
 
