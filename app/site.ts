@@ -5,7 +5,7 @@ export const SITE_NAME = "Sac Herd";
 export const TAGLINE = "Your coding agents, in your pocket.";
 
 /** The App Store link (the app is unlisted: link only). Empty = the App Store button is hidden. */
-export const APP_STORE_URL = "https://apps.apple.com/app/sac-herd/id6840911767";
+export const APP_STORE_URL: string = "https://apps.apple.com/app/sac-herd/id6840911767";
 export const APK_URL = "https://github.com/sacalito/herdr-app/releases/latest";
 export const SOURCE_URL = "https://github.com/sacalito/herdr-app";
 export const ISSUES_URL = "https://github.com/sacalito/herdr-app/issues";
