@@ -107,6 +107,7 @@ export function Downloads({ center }: { center?: boolean }) {
         <IconDownload size={20} />
         <span>Download for Android (APK)</span>
       </a>
+      {APP_STORE_URL !== "" && <p className="store-note">The App Store app works on iPhone, iPad and Mac (Apple silicon, M1 or newer).</p>}
     </div>
   );
 }

@@ -360,6 +360,17 @@ h1 .accent {
   justify-content: center;
 }
 
+.store-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.actions-center .store-note {
+  text-align: center;
+}
+
 /* ---------- phone frame ---------- */
 
 .phone {
