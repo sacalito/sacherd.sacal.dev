@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { Downloads, Phone, Shell } from "../components/chrome";
 import { IconBell, IconChat, IconCloud, IconCode, IconDirect, IconFace, IconFolder, IconGrid, IconKey, IconLaptop, IconOut, IconPhone, IconPlus, IconServer, IconTerminal } from "../components/icons";
-import { APK_URL, APP_STORE_URL, HERDR_CORE_URL, HERDR_WEB_URL, SOURCE_URL, TAGLINE, UNOFFICIAL, pageMeta } from "../site";
+import { APK_URL, APP_STORE_URL, BETA_GROUP_URL, BETA_OPTIN_URL, HERDR_CORE_URL, HERDR_WEB_URL, SOURCE_URL, TAGLINE, UNOFFICIAL, pageMeta } from "../site";
 
 export function meta() {
   return pageMeta({
@@ -489,6 +489,18 @@ export default function Home() {
                     <b>iPhone, iPad and Mac:</b> the App Store release is on its way. The link will appear here.
                   </p>
                 )}
+                <details id="android-beta">
+                  <summary>Join the Android beta on Google Play</summary>
+                  <ol>
+                    <li>
+                      Join the <a href={BETA_GROUP_URL}>Sac Herd testers group</a> with the Google account of your Android phone (click <b>Join group</b>).
+                    </li>
+                    <li>
+                      Open the <a href={BETA_OPTIN_URL}>Google Play beta page</a> with that same account and tap <b>Become a tester</b>.
+                    </li>
+                    <li>Install Sac Herd from Google Play. Please keep it installed for at least 14 days: Google needs that before the app can go public.</li>
+                  </ol>
+                </details>
                 <details>
                   <summary>How to install the Android APK</summary>
                   <ol>

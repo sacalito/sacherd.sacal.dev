@@ -6,6 +6,9 @@ export const TAGLINE = "Your coding agents, in your pocket.";
 
 /** The App Store link (the app is unlisted: link only). Empty = the App Store button is hidden. */
 export const APP_STORE_URL: string = "https://apps.apple.com/app/sac-herd/id6840911767";
+/** Android beta on Google Play (closed test): join the group, then opt in with the Play link. */
+export const BETA_GROUP_URL = "https://groups.google.com/g/sacherd-testers";
+export const BETA_OPTIN_URL = "https://play.google.com/apps/testing/dev.sacal.sacherd";
 export const APK_URL = "https://github.com/sacalito/herdr-app/releases/latest";
 export const SOURCE_URL = "https://github.com/sacalito/herdr-app";
 export const ISSUES_URL = "https://github.com/sacalito/herdr-app/issues";

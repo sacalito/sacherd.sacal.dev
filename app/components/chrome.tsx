@@ -2,7 +2,7 @@
 // plain text layout of the legal and support pages.
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { APK_URL, APP_STORE_URL, HERDR_CORE_URL, ISSUES_URL, PUBLISHER, SOURCE_URL, UNOFFICIAL } from "../site";
+import { APK_URL, APP_STORE_URL, BETA_GROUP_URL, HERDR_CORE_URL, ISSUES_URL, PUBLISHER, SOURCE_URL, UNOFFICIAL } from "../site";
 import { IconApple, IconDownload } from "./icons";
 
 export function Header() {
@@ -108,6 +108,9 @@ export function Downloads({ center }: { center?: boolean }) {
         <span>Download for Android (APK)</span>
       </a>
       {APP_STORE_URL !== "" && <p className="store-note">The App Store app works on iPhone, iPad and Mac (Apple silicon, M1 or newer).</p>}
+      <p className="store-note">
+        Android on Google Play: <a href={BETA_GROUP_URL}>join the Android beta</a>.
+      </p>
     </div>
   );
 }
