@@ -20,10 +20,10 @@ Live at **https://sacherd.sacal.dev**
 React Router on Cloudflare Workers, Vite, plain CSS. No database, no storage, no secrets.
 
 ```bash
-npm install
-npm run dev      # local dev server
-npm run check    # types + production build
-npm run deploy   # check, wrangler deploy, git push (needs a Cloudflare login)
+bun install
+bun run dev      # local dev server
+bun run check    # types + production build
+bun run deploy   # check, wrangler deploy, git push (needs a Cloudflare login)
 ```
 
 Where things are: [`CLAUDE.md`](CLAUDE.md).

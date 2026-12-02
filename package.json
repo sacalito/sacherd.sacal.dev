@@ -7,7 +7,7 @@
     "dev": "react-router dev",
     "preview": "vite preview",
     "typecheck": "wrangler types && react-router typegen && tsc -b",
-    "check": "npm run typecheck && npm run build",
+    "check": "bun run typecheck && bun run build",
     "cf-typegen": "wrangler types",
     "postinstall": "wrangler types",
     "deploy": "bash scripts/deploy.sh"
@@ -33,5 +33,6 @@
   "allowScripts": {
     "esbuild": true,
     "workerd": true
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }

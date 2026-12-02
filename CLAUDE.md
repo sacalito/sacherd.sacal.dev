@@ -31,16 +31,17 @@ custom domain `sacherd.sacal.dev`.
 | `scripts/deploy.sh` | Deploy (below) |
 
 ## Run, check, deploy
+Package manager = **Bun** (`bun.lock`, pinned in `package.json` `packageManager`) since 2026-12-01. No npm, no `package-lock.json`.
 ```bash
-npm install
-npm run dev        # http://localhost:5173
-npm run check      # wrangler types + react-router typegen + tsc + build
-npm run preview    # serve the build (restart it after every build)
-npm run deploy     # scripts/deploy.sh
+bun install
+bun run dev        # http://localhost:5173
+bun run check      # wrangler types + react-router typegen + tsc + build
+bun run preview    # serve the build (restart it after every build)
+bun run deploy     # scripts/deploy.sh
 ```
-`npm run deploy` refuses uncommitted changes, runs `npm run check`, then `wrangler deploy`, then `git push`:
+`bun run deploy` refuses uncommitted changes, runs `bun run check`, then `wrangler deploy`, then `git push`:
 what is live is always a commit that is in GitHub. Nothing deploys on push. Login: `CLOUDFLARE_API_TOKEN`, or a
-token file named in `CF_TOKEN_FILE`, or wrangler's saved login (`npx wrangler login`).
+token file named in `CF_TOKEN_FILE`, or wrangler's saved login (`bunx wrangler login`).
 
 ## Common changes
 - **The App Store link exists:** set `APP_STORE_URL` in `app/site.ts`. The button appears and the "on its way" line goes.
@@ -57,7 +58,7 @@ The Sac Herd app's JS updates, self-hosted (no EAS). App side, runtimes, publish
 - R2 `sacherd-updates`: `assets/<sha256>` (content-addressed, never changed), `updates/<channel>/<platform>/<runtime>/<time>_<id>.json`
   (history), `pointers/<channel>/<platform>/<runtime>.json` (what is served; written last = atomic), `runtimes/<platform>/<runtime>.json`
   (a native build exists). Nothing is ever deleted.
-- Secrets (`npx wrangler secret put`): `OTA_SIGNING_KEY` (PEM, PKCS#1 or PKCS#8; matches the app's `certs/certificate.pem`)
+- Secrets (`bunx wrangler secret put`): `OTA_SIGNING_KEY` (PEM, PKCS#1 or PKCS#8; matches the app's `certs/certificate.pem`)
   and `OTA_PUBLISH_TOKEN`. Neither set = manifests fail with 500 when the app asks for a signature / publishing answers 503.
 - Privacy: nothing about the phones is logged or stored; observability stays off. Keep `app/routes/privacy.tsx` true to this.
-- Local test: `npm run build && npx wrangler dev --local --env-file <file with both secrets>` (local R2 simulation).
+- Local test: `bun run build && bunx wrangler dev --local --env-file <file with both secrets>` (local R2 simulation).
