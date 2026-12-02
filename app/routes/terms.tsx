@@ -52,7 +52,7 @@ export default function Terms() {
 
       <h2>Privacy</h2>
       <p>
-        The app collects no data. The details are in the <Link to="/privacy">privacy policy</Link>.
+        The app collects no data except crash reports, which are not linked to you. The details are in the <Link to="/privacy">privacy policy</Link>.
       </p>
 
       <h2>Changes and contact</h2>

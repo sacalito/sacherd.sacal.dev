@@ -10,6 +10,10 @@
   // Over-the-air updates of the app (workers/ota.ts). Secrets: OTA_SIGNING_KEY, OTA_PUBLISH_TOKEN.
   "r2_buckets": [{ "binding": "UPDATES", "bucket_name": "sacherd-updates" }],
 
+  // Crash reports from the app (workers/crashes.ts), same bucket under crashes/. Secret: CRASH_INGEST_TOKEN.
+  // At most 10 reports per minute per IP.
+  "ratelimits": [{ "name": "CRASH_RATE", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+
   "observability": { "enabled": false },
   "upload_source_maps": true
 }

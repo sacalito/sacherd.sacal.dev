@@ -6,7 +6,7 @@ import { ISSUES_URL, POLICY_DATE, POLICY_DATE_TEXT, PUBLISHER, SOURCE_URL, UNOFF
 export function meta() {
   return pageMeta({
     title: "Privacy policy · Sac Herd",
-    description: "Sac Herd collects no data. No accounts, no analytics, no tracking, nothing about you sent to us. Your keys and settings stay on your phone.",
+    description: "Sac Herd collects only crash reports, not linked to you. No accounts, no analytics, no tracking. Your keys and settings stay on your phone.",
     path: "/privacy",
   });
 }
@@ -15,10 +15,10 @@ export default function Privacy() {
   return (
     <Doc
       eyebrow="Privacy policy"
-      title="Sac Herd collects nothing"
+      title="Sac Herd collects only crash reports"
       intro={
         <>
-          Sac Herd connects your phone to your own computers and to nothing else. We do not collect, store, sell or share any data about you, because the app never sends us any. Effective <time dateTime={POLICY_DATE}>{POLICY_DATE_TEXT}</time>.
+          Sac Herd connects your phone to your own computers. The only thing it ever sends us is a crash report when the app crashes, with no account, device id or anything else that says who you are. We do not sell or share it. Effective <time dateTime={POLICY_DATE}>{POLICY_DATE_TEXT}</time>.
         </>
       }
     >
@@ -28,7 +28,7 @@ export default function Privacy() {
             <IconDirect size={18} />
           </span>
           <span>
-            <b>No data collected.</b> No analytics, no crash reporting, no advertising, no tracking.
+            <b>Only crash reports.</b> Not linked to you. No analytics, no advertising, no tracking.
           </span>
         </li>
         <li>
@@ -65,7 +65,7 @@ export default function Privacy() {
 
       <h2 id="collect">What we collect</h2>
       <p>
-        <strong>Nothing.</strong> The app has no backend (it asks this website only for app updates, below). It contains no analytics, no advertising and no tracking code, and it does not create an account for you. We cannot see your hosts, your keys, your files, your conversations with coding agents or how you use the app.
+        <strong>Crash reports, and nothing else.</strong> The app has no backend (it talks to this website only for app updates and crash reports, below). It contains no analytics, no advertising and no tracking code, and it does not create an account for you. We cannot see your hosts, your keys, your files, your conversations with coding agents or how you use the app.
       </p>
 
       <h2 id="network">What the app sends over the network</h2>
@@ -82,6 +82,9 @@ export default function Privacy() {
         </li>
         <li>
           App updates: when it starts (or when you tap Check for updates) the app asks this website, sacherd.sacal.dev, whether a newer version of its code exists, and downloads it if so. The request carries only what every Expo update client sends: the platform (iOS or Android), the app's runtime version and the id of the code it runs. Nothing about you, your hosts or how you use the app. We do not log or store these requests; like any website, Cloudflare (which hosts it) sees your IP address to answer them.
+        </li>
+        <li>
+          Crash reports: if the app crashes, the next time it starts it sends the saved report to this website, sacherd.sacal.dev. A report holds the error and where in the app's code it happened (the stack trace), when it happened, the app version and update id, the platform and system version, and the phone model. The error text can contain a fragment of what the app was handling at that moment, such as a host name or a file name. It holds no account, no device or advertising id, no keys, no conversations and no files. We keep reports only to find and fix bugs; the IP address is used only to limit how many reports one address can send per minute and is not stored. You can see the last crash in Settings, under About.
         </li>
         <li>The app does not contact any other server: no analytics service, no advertising network.</li>
       </ul>
@@ -159,7 +162,7 @@ export default function Privacy() {
 
       <h2 id="third">Third parties, tracking and sale of data</h2>
       <p>
-        We share nothing with third parties because we have nothing to share. The app contains no third-party SDKs that collect data. It does not track you across apps or websites, and no data is sold. In the App Store and Google Play privacy forms this is declared as "Data Not Collected".
+        We share nothing with third parties: crash reports stay with us (stored on Cloudflare, which hosts this website). The app contains no third-party SDKs that collect data. It does not track you across apps or websites, and no data is sold. In the App Store and Google Play privacy forms this is declared as crash data (diagnostics), collected for app functionality, not linked to you and not used for tracking.
       </p>
       <p>
         Apple and Google may collect their own information when you download an app or if you agreed to share diagnostics with developers in your device settings. That is between you and them, under their privacy policies, and you can turn it off in your device settings.
@@ -186,7 +189,7 @@ export default function Privacy() {
           <strong>On your host:</strong> remove the app's line from <code>~/.ssh/authorized_keys</code> to revoke the phone's access. Files you uploaded stay on your machines until you delete them there.
         </li>
       </ul>
-      <p>There is nothing to ask us to delete: we hold no data about you.</p>
+      <p>Crash reports carry nothing that identifies you, so we cannot find yours to delete it; we hold no other data about you.</p>
 
       <h2 id="site">This website</h2>
       <p>

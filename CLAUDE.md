@@ -4,7 +4,7 @@ The public website of **Sac Herd** (the app: `~/github/sacalito/herdr-app`), liv
 The app and herdr-web (`~/github/sacalito/herdr-web`) are built to work together: the home page says so (section
 `#herdr-web`, link `HERDR_WEB_URL` in `app/site.ts`).
 A static marketing site: landing page, privacy policy, support, terms, 404. Plus `/updates`: the app's over-the-air
-update server (below), the only part with a binding (R2) and secrets.
+update server (below), and `/crashes`: the app's crash reports (below). Those two are the only parts with bindings and secrets.
 
 ## Rules
 - 🚨 **Public repo: nothing private.** No emails, IPs, private hostnames, tokens or personal notes. Contact is
@@ -26,7 +26,9 @@ custom domain `sacherd.sacal.dev`.
 | `app/components/` | `chrome.tsx` (header, footer, download buttons, phone frame, text page layout), `icons.tsx`, `not-found.tsx` |
 | `app/app.css` | All styles. Colors are tokens on `:root`: the app's atom-one-dark, and its paper theme under `prefers-color-scheme: light` |
 | `public/` | `shots/*.webp` (app screenshots, 780 px wide, demo data), `cat.webp` + icons (from herdr-app `assets/icon.png`), `og.png` (1200x630), `robots.txt`, `sitemap.xml`, `site.webmanifest` |
-| `workers/app.ts` | The Worker: `/updates/*` -> `workers/ota.ts`, the rest -> React Router; security headers on all |
+| `workers/app.ts` | The Worker: `/updates/*` -> `workers/ota.ts`, `/crashes*` -> `workers/crashes.ts`, the rest -> React Router; security headers on all |
+| `workers/crashes.ts` | Crash reports from the app, R2 `crashes/` |
+| `workers/auth.ts` | Bearer token check (constant time), shared by both |
 | `workers/ota.ts` | OTA update server (expo-updates protocol v1) on R2 bucket `sacherd-updates` |
 | `scripts/deploy.sh` | Deploy (below) |
 
@@ -60,5 +62,15 @@ The Sac Herd app's JS updates, self-hosted (no EAS). App side, runtimes, publish
   (a native build exists). Nothing is ever deleted.
 - Secrets (`bunx wrangler secret put`): `OTA_SIGNING_KEY` (PEM, PKCS#1 or PKCS#8; matches the app's `certs/certificate.pem`)
   and `OTA_PUBLISH_TOKEN`. Neither set = manifests fail with 500 when the app asks for a signature / publishing answers 503.
-- Privacy: nothing about the phones is logged or stored; observability stays off. Keep `app/routes/privacy.tsx` true to this.
+- Privacy: nothing about the phones is logged or stored by `/updates`; observability stays off. Keep `app/routes/privacy.tsx` true to this.
 - Local test: `bun run build && bunx wrangler dev --local --env-file <file with both secrets>` (local R2 simulation).
+
+## Crash reports (`/crashes`, `workers/crashes.ts`, since 2026-12-02)
+The app sends its saved crash report at the next launch (herdr-app `src/ui/crash-report.ts`).
+- `POST /crashes` (Bearer `CRASH_INGEST_TOKEN`, built into the app: it only stops random traffic): JSON with `report`,
+  at most 256 KB (413), at most 10 per minute per IP (rate limit binding `CRASH_RATE`, 429). Stored as
+  `crashes/<newest-first key>_<uuid>.json` in R2 `sacherd-updates`. Bots or junk show up here: tighten the cap / limit.
+- Read (Bearer `OTA_PUBLISH_TOKEN`): `GET /crashes?limit=` (newest first) and `GET /crashes/<id>`; herdr-app
+  `node tools/crash.mjs list|show <id>`.
+- Secret `CRASH_INGEST_TOKEN` (`bunx wrangler secret put`); not set = 503. Privacy: no device id, IP not stored;
+  `app/routes/privacy.tsx` says what a report holds: keep it true.

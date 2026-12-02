@@ -23,6 +23,8 @@
 //
 // Privacy: nothing is logged or stored about the phones that ask. Request headers are only used to pick the answer.
 
+import { bearerMatches } from "./auth";
+
 type Platform = "ios" | "android";
 
 type Asset = { hash: string; key: string; contentType: string; fileExtension?: string; url: string };
@@ -365,14 +367,7 @@ async function history(env: OtaEnv, url: URL): Promise<Response> {
 
 async function authorize(request: Request, env: OtaEnv): Promise<void> {
   if (!env.OTA_PUBLISH_TOKEN) throw new HttpError(503, "publishing is off: OTA_PUBLISH_TOKEN is not set");
-  const got = /^Bearer (.+)$/.exec(request.headers.get("authorization") ?? "")?.[1] ?? "";
-  const enc = new TextEncoder();
-  const [a, b] = await Promise.all([crypto.subtle.digest("SHA-256", enc.encode(got)), crypto.subtle.digest("SHA-256", enc.encode(env.OTA_PUBLISH_TOKEN))]);
-  const x = new Uint8Array(a);
-  const y = new Uint8Array(b);
-  let diff = 0;
-  for (let i = 0; i < x.length; i++) diff |= x[i]! ^ y[i]!;
-  if (diff !== 0) throw new HttpError(401, "bad token");
+  if (!(await bearerMatches(request, env.OTA_PUBLISH_TOKEN))) throw new HttpError(401, "bad token");
 }
 
 const isPlatform = (p: string): p is Platform => p === "ios" || p === "android";

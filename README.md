@@ -9,7 +9,7 @@ Live at **https://sacherd.sacal.dev**
 | Page | What |
 |---|---|
 | [`/`](https://sacherd.sacal.dev/) | What the app does, how it connects, how to get started, downloads |
-| [`/privacy`](https://sacherd.sacal.dev/privacy) | Privacy policy (the app collects no data) |
+| [`/privacy`](https://sacherd.sacal.dev/privacy) | Privacy policy (the app collects only crash reports, not linked to you) |
 | [`/support`](https://sacherd.sacal.dev/support) | FAQ and how to report a bug |
 | [`/terms`](https://sacherd.sacal.dev/terms) | Terms of use |
 
