@@ -4,7 +4,7 @@ The public website of **Sac Herd** (the app: `~/github/sacalito/herdr-app`), liv
 The app and herdr-web (`~/github/sacalito/herdr-web`) are built to work together: the home page says so (section
 `#herdr-web`, link `HERDR_WEB_URL` in `app/site.ts`).
 A static marketing site: landing page, privacy policy, support, terms, 404. Plus `/updates`: the app's over-the-air
-update server (below), and `/crashes`: the app's crash reports (below). Those two are the only parts with bindings and secrets.
+update server and its "update ready" pushes (below), and `/crashes`: the app's crash reports (below). Those are the only parts with bindings and secrets.
 
 ## Rules
 - 🚨 **Public repo: nothing private.** No emails, IPs, private hostnames, tokens or personal notes. Contact is
@@ -30,6 +30,7 @@ custom domain `sacherd.sacal.dev`.
 | `workers/crashes.ts` | Crash reports from the app, R2 `crashes/` |
 | `workers/auth.ts` | Bearer token check (constant time), shared by both |
 | `workers/ota.ts` | OTA update server (expo-updates protocol v1) on R2 bucket `sacherd-updates` |
+| `workers/push.ts` | "Sac Herd update ready" pushes (APNs + FCM) after a publish, `/updates/devices` |
 | `scripts/deploy.sh` | Deploy (below) |
 
 ## Run, check, deploy
@@ -62,8 +63,24 @@ The Sac Herd app's JS updates, self-hosted (no EAS). App side, runtimes, publish
   (a native build exists). Nothing is ever deleted.
 - Secrets (`bunx wrangler secret put`): `OTA_SIGNING_KEY` (PEM, PKCS#1 or PKCS#8; matches the app's `certs/certificate.pem`)
   and `OTA_PUBLISH_TOKEN`. Neither set = manifests fail with 500 when the app asks for a signature / publishing answers 503.
-- Privacy: nothing about the phones is logged or stored by `/updates`; observability stays off. Keep `app/routes/privacy.tsx` true to this.
+- Privacy: nothing about the phones is logged or stored by `/updates`, except the push tokens of `/updates/devices`
+  (below); observability stays off. Keep `app/routes/privacy.tsx` true to this.
 - Local test: `bun run build && bunx wrangler dev --local --env-file <file with both secrets>` (local R2 simulation).
+
+## "Update ready" pushes (`workers/push.ts`, since 2026-12-03)
+- The app (herdr-app `src/ui/update-push.ts`) registers its APNs / FCM token while its notifications are on:
+  `POST /updates/devices` JSON `{token, platform, runtimeVersion, channel}`, `DELETE` `{token, platform}` when turned
+  off. Bearer `CRASH_INGEST_TOKEN` (the crash token, built into the app), 10/min per IP (rate limit `PUSH_RATE`).
+- R2 `devices/<platform>/<sha256(token)>.json` (also in customMetadata). Deleted on APNs 410 / BadDeviceToken, FCM
+  UNREGISTERED, or no refresh in 60 days (the app re-sends weekly).
+- `POST /updates/publish` stores the update, answers, then (`ctx.waitUntil`) pushes to every device of that channel +
+  platform + runtime: title "Sac Herd update ready", body = the message (first line, if <= 80 chars) + "Open the app
+  to update.", data `{kind: "ota", updateId}`. `notify: false` in the body skips it. Rollbacks never push.
+- APNs: production host (TestFlight = production), ES256 JWT (WebCrypto), topic = var `APNS_TOPIC`. FCM HTTP v1, data
+  only, Android channel `updates`. Secrets (`bunx wrangler secret put`): `APNS_KEY` (.p8 text), `APNS_KEY_ID`,
+  `APNS_TEAM_ID`, `FCM_SERVICE_ACCOUNT` (service account JSON). A platform without its secrets is skipped.
+- Results go to the Worker log (`push <platform>/<channel>/<runtime>: N/M sent, K removed`); observability is off,
+  so only `wrangler tail` shows them.
 
 ## Crash reports (`/crashes`, `workers/crashes.ts`, since 2026-12-02)
 The app sends its saved crash report at the next launch (herdr-app `src/ui/crash-report.ts`).

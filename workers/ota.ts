@@ -20,10 +20,15 @@
 //   POST /runtime             (Bearer) JSON {platform, runtimeVersion, version?, build?, commit?}: a native build exists
 //   GET  /runtime             (Bearer) ?platform=&runtimeVersion= -> 200 record / 404
 //   GET  /history             (Bearer) ?channel=&platform=&runtimeVersion= -> what is served, the native build, the last 50 updates
+//   POST|DELETE /devices      (Bearer CRASH_INGEST_TOKEN) the app's push token: "update ready" pushes, workers/push.ts
+//
+// After a publish, every registered phone of that channel + platform + runtime gets "Sac Herd update ready"
+// (workers/push.ts, in ctx.waitUntil: publish answers first). `notify: false` in the publish body skips it.
 //
 // Privacy: nothing is logged or stored about the phones that ask. Request headers are only used to pick the answer.
 
 import { bearerMatches } from "./auth";
+import { handleDevices, notifyUpdate, type PushEnv } from "./push";
 
 type Platform = "ios" | "android";
 
@@ -42,7 +47,7 @@ type Pointer =
   | ({ kind: "update" } & UpdateRecord)
   | { kind: "rollBackToEmbedded"; commitTime: string; commit: string; message: string };
 
-export type OtaEnv = Env & { UPDATES: R2Bucket; OTA_SIGNING_KEY?: string; OTA_PUBLISH_TOKEN?: string };
+export type OtaEnv = PushEnv & { UPDATES: R2Bucket; OTA_SIGNING_KEY?: string; OTA_PUBLISH_TOKEN?: string };
 
 const PLATFORMS: Platform[] = ["ios", "android"];
 const NAME = /^[A-Za-z0-9._-]{1,64}$/;
@@ -90,7 +95,7 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body, null, 2), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 
 /** Answers /updates/*, or null for every other path (the website). */
-export async function handleOta(request: Request, env: OtaEnv): Promise<Response | null> {
+export async function handleOta(request: Request, env: OtaEnv, ctx?: ExecutionContext): Promise<Response | null> {
   const url = new URL(request.url);
   if (url.pathname !== "/updates" && !url.pathname.startsWith("/updates/")) return null;
   try {
@@ -99,7 +104,8 @@ export async function handleOta(request: Request, env: OtaEnv): Promise<Response
     const asset = ASSET_PATH.exec(url.pathname);
     if (asset && (request.method === "GET" || request.method === "HEAD")) return await serveAsset(request, env, asset[1]!);
     if (asset && request.method === "PUT") return (await authorize(request, env), await putAsset(request, env, url, asset[1]!));
-    if (route === "POST /updates/publish") return (await authorize(request, env), await publish(request, env));
+    if (route === "POST /updates/publish") return (await authorize(request, env), await publish(request, env, ctx));
+    if (url.pathname.replace(/\/+$/, "") === "/updates/devices") return await handleDevices(request, env);
     if (route === "POST /updates/rollback") return (await authorize(request, env), await rollback(request, env));
     if (route === "POST /updates/runtime") return (await authorize(request, env), await registerRuntime(request, env));
     if (route === "GET /updates/runtime") return (await authorize(request, env), await getRuntime(env, url));
@@ -209,11 +215,13 @@ type PublishBody = {
   channel?: string;
   commit?: string;
   message?: string;
+  /** false = no "update ready" push for this one */
+  notify?: boolean;
   expoClient?: Record<string, unknown>;
   platforms: Partial<Record<Platform, { runtimeVersion: string; launchAsset: FileRef; assets: FileRef[] }>>;
 };
 
-async function publish(request: Request, env: OtaEnv): Promise<Response> {
+async function publish(request: Request, env: OtaEnv, ctx?: ExecutionContext): Promise<Response> {
   const b = parseJson<PublishBody>(await request.text());
   const channel = b.channel || "main";
   if (!NAME.test(channel)) throw new HttpError(400, "bad channel");
@@ -261,13 +269,16 @@ async function publish(request: Request, env: OtaEnv): Promise<Response> {
   // history records first, pointers last: a reader sees the old update or the complete new one
   for (const r of records) await putJson(env, historyKey(channel, r.platform, r.runtimeVersion, r.record), r.record);
   for (const r of records) await putJson(env, pointerKey(channel, r.platform, r.runtimeVersion), { kind: "update", ...r.record } satisfies Pointer);
+  // the phones on these runtimes hear about it after the answer (workers/push.ts never throws)
+  if (b.notify !== false && ctx)
+    ctx.waitUntil(Promise.all(records.map((r) => notifyUpdate(env, channel, r.platform, r.runtimeVersion, { updateId: r.record.id, message: r.record.message }))));
 
   const out = [];
   for (const r of records) {
     const native = await env.UPDATES.head(runtimeKey(r.platform, r.runtimeVersion));
     out.push({ platform: r.platform, runtimeVersion: r.runtimeVersion, id: r.record.id, files: r.record.manifest.assets.length + 1, nativeBuild: !!native });
   }
-  return json({ ok: true, channel, createdAt, updates: out });
+  return json({ ok: true, channel, createdAt, notify: b.notify !== false, updates: out });
 }
 
 // ---------------------------------------------------------------------------------------------- rollback
