@@ -267,7 +267,7 @@ export default function Home() {
                   </span>
                   <h3>Made for iPad</h3>
                   <p>
-                    Spaces and agents in a sidebar, the chat or terminal beside it, resizable with Stage Manager. On a Mac, use the native <a href="#mac">Sac Herd for Mac</a>; the iPad app from the App Store also runs on Macs with {MAC_REQUIRES}. With a keyboard, the shortcuts you expect:
+                    Spaces and agents in a sidebar, the chat or terminal beside it, resizable with Stage Manager. On a Mac, use the native <a href="#mac">Sac Herd for Mac</a>. With a keyboard, the shortcuts you expect:
                   </p>
                   <ul className="tags tags-keys">
                     {KEYS.map(([k, what]) => (

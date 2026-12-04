@@ -89,13 +89,7 @@ export default function Support() {
             <strong>Updates:</strong> the app checks for a new version by itself, downloads it from this website and restarts into it. No store visit.
           </p>
           <p>
-            The iPad app{APP_STORE_URL !== "" && (
-              <>
-                {" "}
-                from the <a href={APP_STORE_URL}>App Store</a>
-              </>
-            )}{" "}
-            also still runs on those Macs, in a resizable window (taking a photo and the Live Activity are iPhone and iPad only). The native app is the one made for the Mac.
+            The iPhone and iPad app is not offered for Macs any more: on a Mac, use Sac Herd for Mac.
           </p>
         </Q>
         <Q id="core" q="What do I need on the host?">
@@ -117,7 +111,7 @@ export default function Support() {
         </Q>
         <Q id="rsa" q="My RSA key does not work on iPhone or iPad">
           <p>
-            On iOS (and in the iPad app on a Mac) the app can only sign with the old <code>ssh-rsa</code> (SHA-1) method for RSA keys, and current OpenSSH servers refuse that by default. Use an <strong>ed25519</strong> key instead. The simplest way is to let the app generate one: Add a host, SSH key, Generate. On Android, RSA keys work.
+            On iPhone and iPad the app can only sign with the old <code>ssh-rsa</code> (SHA-1) method for RSA keys, and current OpenSSH servers refuse that by default. Use an <strong>ed25519</strong> key instead. The simplest way is to let the app generate one: Add a host, SSH key, Generate. On Android, RSA keys work.
           </p>
         </Q>
         <Q id="key-format" q="Which key files can I import?">
