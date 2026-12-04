@@ -1,10 +1,12 @@
 import { createRequestHandler } from "react-router";
 import { handleCrashes, type CrashEnv } from "./crashes";
+import { handleMac, type MacEnv } from "./mac";
 import { handleOta, type OtaEnv } from "./ota";
 
 // The Worker: static files come from the assets (build/client), /updates/* is the app's over-the-air
 // update server (workers/ota.ts, R2 binding UPDATES), /crashes the app's crash reports (workers/crashes.ts), the "update ready"
-// pushes + /updates/devices workers/push.ts, everything else is the React Router app.
+// pushes + /updates/devices workers/push.ts, /mac/* the native Mac app's update feed (workers/mac.ts), everything
+// else is the React Router app.
 
 const requestHandler = createRequestHandler(
   () => import("virtual:react-router/server-build"),
@@ -21,7 +23,11 @@ const SECURITY: Record<string, string> = {
 
 export default {
   async fetch(request, env, ctx) {
-    const response = (await handleOta(request, env as OtaEnv, ctx)) ?? (await handleCrashes(request, env as CrashEnv)) ?? (await requestHandler(request));
+    const response =
+      (await handleOta(request, env as OtaEnv, ctx)) ??
+      (await handleMac(request, env as MacEnv)) ??
+      (await handleCrashes(request, env as CrashEnv)) ??
+      (await requestHandler(request));
     const out = new Response(response.body, response);
     for (const [k, v] of Object.entries(SECURITY)) out.headers.set(k, v);
     return out;

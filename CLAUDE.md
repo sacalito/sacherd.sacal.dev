@@ -30,6 +30,7 @@ custom domain `sacherd.sacal.dev`.
 | `workers/crashes.ts` | Crash reports from the app, R2 `crashes/` |
 | `workers/auth.ts` | Bearer token check (constant time), shared by both |
 | `workers/ota.ts` | OTA update server (expo-updates protocol v1) on R2 bucket `sacherd-updates` |
+| `workers/mac.ts` | Update feed of the native Mac app (herdr-app `mac/`): `/mac/app/latest.json` + `/mac/app/<version>/<file>.tar.gz` on R2 `mac/`, PUT with Bearer OTA_PUBLISH_TOKEN, latest.json last (refused while its files are missing). Publisher: herdr-app `mac/scripts/sacherd-publish.sh` |
 | `workers/push.ts` | "Sac Herd update ready" pushes (APNs + FCM) after a publish, `/updates/devices` |
 | `scripts/deploy.sh` | Deploy (below) |
 
