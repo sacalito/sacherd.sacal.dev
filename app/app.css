@@ -518,6 +518,11 @@ h1 .accent {
   padding-block: clamp(64px, 9vw, 116px);
 }
 
+/* A plain band right after another plain band. */
+.band-line {
+  border-top: 1px solid var(--border);
+}
+
 .band-alt {
   background: var(--chrome);
   border-block: 1px solid var(--border);
@@ -865,6 +870,38 @@ kbd {
 .option b {
   color: var(--fg);
   font-weight: 600;
+}
+
+/* ---------- Sac Herd for Mac ---------- */
+
+.mac-get {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 820px;
+  margin: 28px auto 0;
+  padding: 24px 26px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.mac-get-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+}
+
+.mac-get-main p {
+  flex: 1 1 260px;
+  margin: 0;
+}
+
+.mac-get-or {
+  margin: 0;
 }
 
 /* ---------- get started ---------- */

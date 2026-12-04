@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { Doc } from "../components/chrome";
-import { HERDR_CORE_URL, ISSUES_URL, NEW_ISSUE_URL, SOURCE_URL, UNOFFICIAL, pageMeta } from "../site";
+import { APP_STORE_URL, HERDR_CORE_URL, ISSUES_URL, MAC_DMG_URL, MAC_INSTALL_CMD, MAC_REQUIRES, NEW_ISSUE_URL, SOURCE_URL, UNOFFICIAL, pageMeta } from "../site";
 
 export function meta() {
   return pageMeta({
     title: "Support · Sac Herd",
-    description: "Fix connection problems, changed host keys, key formats and Cloudflare setup in Sac Herd, and learn how to report a bug.",
+    description: "Fix connection problems, changed host keys, key formats and Cloudflare setup in Sac Herd, install Sac Herd for Mac, and learn how to report a bug.",
     path: "/support",
   });
 }
@@ -33,6 +33,7 @@ export default function Support() {
     >
       <nav className="toc" aria-label="On this page">
         <a href="#connecting">Connecting</a>
+        <a href="#mac">Mac</a>
         <a href="#keys">Keys and Face ID</a>
         <a href="#cloudflare">Cloudflare</a>
         <a href="#files">Files and images</a>
@@ -73,7 +74,28 @@ export default function Support() {
         </Q>
         <Q id="mac" q="Does it run on a Mac?">
           <p>
-            Yes, on any Mac with Apple silicon (M1 or newer). It is the iPad app, from the same App Store listing, in a resizable window. Intel Macs cannot run it. Taking a photo and the Live Activity are iPhone and iPad only.
+            Yes. <strong>Sac Herd for Mac</strong> is a native app for Macs with {MAC_REQUIRES}: your machines, spaces, agents and live terminals in a Mac window. "This computer" is the Mac itself, and your other machines are reached over SSH. Intel Macs cannot run it.
+          </p>
+          <p>
+            <strong>Install:</strong> <a href={MAC_DMG_URL}>download the disk image</a> (.dmg, always the newest version), open it and move Sac Herd into your Applications folder. Or run this in Terminal:
+          </p>
+          <pre className="code" tabIndex={0}>
+            {MAC_INSTALL_CMD}
+          </pre>
+          <p>
+            <strong>First open:</strong> if macOS says it cannot verify the developer, open System Settings &gt; Privacy &amp; Security and click Open Anyway, once.
+          </p>
+          <p>
+            <strong>Updates:</strong> the app checks for a new version by itself, downloads it from this website and restarts into it. No store visit.
+          </p>
+          <p>
+            The iPad app{APP_STORE_URL !== "" && (
+              <>
+                {" "}
+                from the <a href={APP_STORE_URL}>App Store</a>
+              </>
+            )}{" "}
+            also still runs on those Macs, in a resizable window (taking a photo and the Live Activity are iPhone and iPad only). The native app is the one made for the Mac.
           </p>
         </Q>
         <Q id="core" q="What do I need on the host?">
@@ -93,9 +115,9 @@ export default function Support() {
             Tap <strong>Open the key screen</strong> and paste, pick or generate a key again. If you generate a new one, add its new line to <code>~/.ssh/authorized_keys</code> and remove the old line.
           </p>
         </Q>
-        <Q id="rsa" q="My RSA key does not work on iPhone, iPad or Mac">
+        <Q id="rsa" q="My RSA key does not work on iPhone or iPad">
           <p>
-            On iOS the app can only sign with the old <code>ssh-rsa</code> (SHA-1) method for RSA keys, and current OpenSSH servers refuse that by default. Use an <strong>ed25519</strong> key instead. The simplest way is to let the app generate one: Add a host, SSH key, Generate. On Android, RSA keys work.
+            On iOS (and in the iPad app on a Mac) the app can only sign with the old <code>ssh-rsa</code> (SHA-1) method for RSA keys, and current OpenSSH servers refuse that by default. Use an <strong>ed25519</strong> key instead. The simplest way is to let the app generate one: Add a host, SSH key, Generate. On Android, RSA keys work.
           </p>
         </Q>
         <Q id="key-format" q="Which key files can I import?">

@@ -9,6 +9,13 @@ export const APP_STORE_URL: string = "https://apps.apple.com/app/sac-herd/id6840
 /** Android beta on Google Play (closed test): join the group, then opt in with the Play link. */
 export const BETA_GROUP_URL = "https://groups.google.com/g/sacherd-testers";
 export const BETA_OPTIN_URL = "https://play.google.com/apps/testing/dev.sacal.sacherd";
+/** Sac Herd for Mac (the native app): always the newest DMG (workers/mac.ts redirects to it). */
+export const MAC_DMG_URL = "https://sacherd.sacal.dev/mac/download";
+/** The same install from Terminal. */
+export const MAC_INSTALL_CMD = 'curl -fsSL -o "$TMPDIR/s.sh" https://raw.githubusercontent.com/sacalito/herdr-app/main/mac/scripts/sacherd-install.sh && sh "$TMPDIR/s.sh"';
+export const MAC_REQUIRES = "Apple silicon (M1 or newer)";
+/** The open-source desktop app Sac Herd for Mac is built on (Apache-2.0). */
+export const HERDR_DESKTOP_URL = "https://github.com/herdrdev/herdr-app";
 export const APK_URL = "https://github.com/sacalito/herdr-app/releases/latest";
 export const SOURCE_URL = "https://github.com/sacalito/herdr-app";
 export const ISSUES_URL = "https://github.com/sacalito/herdr-app/issues";
@@ -20,8 +27,8 @@ export const HERDR_WEB_URL = "https://github.com/sacalito/herdr-web";
 
 export const PUBLISHER = "MB Smart Filtering LLC";
 export const UNOFFICIAL = "Unofficial. Not made by or affiliated with the Herdr team. Herdr, its name and logo belong to them.";
-export const POLICY_DATE = "2026-12-03";
-export const POLICY_DATE_TEXT = "December 3, 2026";
+export const POLICY_DATE = "2026-12-04";
+export const POLICY_DATE_TEXT = "December 4, 2026";
 
 const OG_IMAGE = `${SITE_URL}/og.png`;
 

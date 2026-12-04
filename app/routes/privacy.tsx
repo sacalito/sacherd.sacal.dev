@@ -59,7 +59,7 @@ export default function Privacy() {
 
       <h2 id="who">Who this policy is from</h2>
       <p>
-        Sac Herd is an open source app (<a href={SOURCE_URL}>source code</a>). It is published on the App Store by {PUBLISHER}. "We" in this policy means the people who make and publish the app. This policy covers the Sac Herd app for iPhone, iPad and Android, and this website.
+        Sac Herd is an open source app (<a href={SOURCE_URL}>source code</a>). It is published on the App Store by {PUBLISHER}. "We" in this policy means the people who make and publish the app. This policy covers the Sac Herd app for iPhone, iPad and Android, Sac Herd for Mac (<a href="#mac">below</a>), and this website.
       </p>
       <p>{UNOFFICIAL}</p>
 
@@ -90,6 +90,19 @@ export default function Privacy() {
           Crash reports: if the app crashes, the next time it starts it sends the saved report to this website, sacherd.sacal.dev. A report holds the error and where in the app's code it happened (the stack trace), when it happened, the app version and update id, the platform and system version, and the phone model. The error text can contain a fragment of what the app was handling at that moment, such as a host name or a file name. It holds no account, no device or advertising id, no keys, no conversations and no files. We keep reports only to find and fix bugs; the IP address is used only to limit how many reports one address can send per minute and is not stored. You can see the last crash in Settings, under About.
         </li>
         <li>The app does not contact any other server: no analytics service, no advertising network.</li>
+      </ul>
+
+      <h2 id="mac">Sac Herd for Mac</h2>
+      <p>
+        The native Mac app sends us nothing about you: no analytics, no telemetry, no crash reports and no push token. Like the phone app, it has no account and talks to your own machines over SSH; what it keeps (its settings and your machine list) stays on your Mac.
+      </p>
+      <ul>
+        <li>
+          App updates: while it is open, the app asks this website, sacherd.sacal.dev (<code>/mac/app/latest.json</code>), about once an hour whether a newer version exists, and downloads it from here if so. These are plain download requests: they carry no account, no id and nothing about you, your machines or how you use the app. We do not log or store them; like any website, Cloudflare (which hosts it) sees your IP address to answer them. The same goes for the download link on this website.
+        </li>
+        <li>
+          herdr-core updates: when the app runs herdr-core on your Mac, it also asks, on the same clock, the Herdr team's release server (releases.herdr.dev) whether a newer herdr-core exists. That request is also a plain download and goes to them, not to us.
+        </li>
       </ul>
 
       <h2 id="stored">What is stored on your phone</h2>
@@ -193,6 +206,7 @@ export default function Privacy() {
         </li>
       </ul>
       <p>Update notices: turn notifications off in the app and its push token is deleted from this website; it also goes by itself after 60 days without the app sending it again.</p>
+      <p>Sac Herd for Mac: we hold nothing from it. What it keeps is on your Mac; delete the app to remove it.</p>
       <p>Crash reports carry nothing that identifies you, so we cannot find yours to delete it; we hold no other data about you.</p>
 
       <h2 id="site">This website</h2>

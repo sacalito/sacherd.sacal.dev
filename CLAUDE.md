@@ -20,7 +20,7 @@ custom domain `sacherd.sacal.dev`.
 
 | Path | What |
 |---|---|
-| `app/site.ts` | Every shared URL and fact: `APP_STORE_URL` (empty = App Store button hidden), APK, source, issues, dates, `pageMeta()` |
+| `app/site.ts` | Every shared URL and fact: `APP_STORE_URL` (empty = App Store button hidden), `MAC_DMG_URL` + `MAC_INSTALL_CMD` (Sac Herd for Mac), APK, source, issues, dates, `pageMeta()` |
 | `app/routes.ts` | The list of pages |
 | `app/routes/` | `home.tsx`, `privacy.tsx`, `support.tsx`, `terms.tsx`, `not-found.tsx` (catch-all, status 404) |
 | `app/components/` | `chrome.tsx` (header, footer, download buttons, phone frame, text page layout), `icons.tsx`, `not-found.tsx` |
@@ -30,7 +30,7 @@ custom domain `sacherd.sacal.dev`.
 | `workers/crashes.ts` | Crash reports from the app, R2 `crashes/` |
 | `workers/auth.ts` | Bearer token check (constant time), shared by both |
 | `workers/ota.ts` | OTA update server (expo-updates protocol v1) on R2 bucket `sacherd-updates` |
-| `workers/mac.ts` | Update feed of the native Mac app (herdr-app `mac/`): `/mac/app/latest.json` + `/mac/app/<version>/<file>.tar.gz` on R2 `mac/`, PUT with Bearer OTA_PUBLISH_TOKEN, latest.json last (refused while its files are missing). Publisher: herdr-app `mac/scripts/sacherd-publish.sh` |
+| `workers/mac.ts` | Update feed of the native Mac app (herdr-app `mac/`): `/mac/app/latest.json` + `/mac/app/<version>/<file>.tar.gz` (the app's updates) and `<file>.dmg` (first installs) on R2 `mac/`, PUT with Bearer OTA_PUBLISH_TOKEN, latest.json last (refused while its targets or its optional `"dmg"` are missing). `GET /mac/download` = 302 to latest.json's `dmg` (404 while there is none). Publisher: herdr-app `mac/scripts/sacherd-publish.sh [--dmg <file.dmg>] <tarball>` |
 | `workers/push.ts` | "Sac Herd update ready" pushes (APNs + FCM) after a publish, `/updates/devices` |
 | `scripts/deploy.sh` | Deploy (below) |
 
@@ -49,6 +49,10 @@ token file named in `CF_TOKEN_FILE`, or wrangler's saved login (`bunx wrangler l
 
 ## Common changes
 - **The App Store link exists:** set `APP_STORE_URL` in `app/site.ts`. The button appears and the "on its way" line goes.
+- **Mac download:** the "Download for Mac" buttons (`Downloads` in `chrome.tsx`, home `#mac`, support `#mac`) link to
+  `MAC_DMG_URL` = `/mac/download`, which follows the newest release: nothing to change here for a new version, but
+  the release must be published with `--dmg` (a release without one makes the link 404). Mac facts live in home
+  `#mac` + `#mac-install`, support `#mac` and privacy `#mac` (no analytics, telemetry or crash reports from the Mac app).
 - **New page:** add the route file, list it in `app/routes.ts` and in `public/sitemap.xml`, use `pageMeta()`.
 - **New screenshot:** 780 px wide WebP in `public/shots/`, shown with `<Phone shot="name" h={height} />`.
 - **New app icon:** regenerate `public/cat.webp` (360), `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (180), `favicon.ico` and `og.png`.

@@ -2,8 +2,8 @@
 // plain text layout of the legal and support pages.
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import { APK_URL, APP_STORE_URL, BETA_GROUP_URL, HERDR_CORE_URL, ISSUES_URL, PUBLISHER, SOURCE_URL, UNOFFICIAL } from "../site";
-import { IconApple, IconDownload } from "./icons";
+import { APK_URL, APP_STORE_URL, BETA_GROUP_URL, HERDR_CORE_URL, ISSUES_URL, MAC_DMG_URL, MAC_REQUIRES, PUBLISHER, SOURCE_URL, UNOFFICIAL } from "../site";
+import { IconApple, IconDownload, IconLaptop } from "./icons";
 
 export function Header() {
   return (
@@ -54,6 +54,7 @@ export function Footer() {
           <div>
             <h2>App</h2>
             <Link to="/#download">Download</Link>
+            <Link to="/#mac">Sac Herd for Mac</Link>
             <Link to="/#start">Get started</Link>
             <Link to="/#herdr-web">Works with herdr-web</Link>
             <Link to="/support">Support</Link>
@@ -93,7 +94,7 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 }
 
-/** The two download buttons. The App Store one only shows once APP_STORE_URL is set (app/site.ts). */
+/** The download buttons. The App Store one only shows once APP_STORE_URL is set (app/site.ts). */
 export function Downloads({ center }: { center?: boolean }) {
   return (
     <div className={center ? "actions actions-center" : "actions"}>
@@ -103,11 +104,17 @@ export function Downloads({ center }: { center?: boolean }) {
           <span>Download on the App Store</span>
         </a>
       )}
+      <a className="btn btn-ghost btn-store" href={MAC_DMG_URL}>
+        <IconLaptop size={20} />
+        <span>Download for Mac</span>
+      </a>
       <a className={APP_STORE_URL !== "" ? "btn btn-ghost btn-store" : "btn btn-solid btn-store"} href={APK_URL}>
         <IconDownload size={20} />
         <span>Download for Android (APK)</span>
       </a>
-      {APP_STORE_URL !== "" && <p className="store-note">The App Store app works on iPhone, iPad and Mac (Apple silicon, M1 or newer).</p>}
+      <p className="store-note">
+        <Link to="/#mac">Sac Herd for Mac</Link> is a native app for Macs with {MAC_REQUIRES}.{APP_STORE_URL !== "" && " The App Store app is for iPhone and iPad."}
+      </p>
       <p className="store-note">
         Android on Google Play: <a href={BETA_GROUP_URL}>join the Android beta</a>.
       </p>
