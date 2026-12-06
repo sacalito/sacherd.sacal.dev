@@ -52,7 +52,7 @@ token file named in `CF_TOKEN_FILE`, or wrangler's saved login (`bunx wrangler l
 - **Mac download:** the "Download for Mac" buttons (`Downloads` in `chrome.tsx`, home `#mac`, support `#mac`) link to
   `MAC_DMG_URL` = `/mac/download`, which follows the newest release: nothing to change here for a new version, but
   the release must be published with `--dmg` (a release without one makes the link 404). Mac facts live in home
-  `#mac` + `#mac-install`, support `#mac` and privacy `#mac` (no analytics, telemetry or crash reports from the Mac app).
+  `#mac` + `#mac-install`, support `#mac` and privacy `#mac` (no analytics or telemetry; crash reports only, since 2026-12-06).
 - **New page:** add the route file, list it in `app/routes.ts` and in `public/sitemap.xml`, use `pageMeta()`.
 - **New screenshot:** 780 px wide WebP in `public/shots/`, shown with `<Phone shot="name" h={height} />`.
 - **New app icon:** regenerate `public/cat.webp` (360), `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (180), `favicon.ico` and `og.png`.

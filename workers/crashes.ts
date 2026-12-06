@@ -1,5 +1,5 @@
-// Crash reports from the Sac Herd app (herdr-app src/ui/crash-report.ts): after a crash, the next launch sends
-// the saved report here. Stored in R2 (bucket `sacherd-updates`, binding UPDATES) under
+// Crash reports from the Sac Herd app (herdr-app src/ui/crash-report.ts; the Mac app mac/src/crash.rs sends the same
+// JSON with platform "macos"): after a crash, the next launch sends the saved report here. Stored in R2 (bucket `sacherd-updates`, binding UPDATES) under
 //   crashes/<newest-first key>_<uuid>.json      one report as sent + receivedAt; never changed
 //
 // Endpoints:

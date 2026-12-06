@@ -27,8 +27,8 @@ export const HERDR_WEB_URL = "https://github.com/sacalito/herdr-web";
 
 export const PUBLISHER = "MB Smart Filtering LLC";
 export const UNOFFICIAL = "Unofficial. Not made by or affiliated with the Herdr team. Herdr, its name and logo belong to them.";
-export const POLICY_DATE = "2026-12-04";
-export const POLICY_DATE_TEXT = "December 4, 2026";
+export const POLICY_DATE = "2026-12-06";
+export const POLICY_DATE_TEXT = "December 6, 2026";
 
 const OG_IMAGE = `${SITE_URL}/og.png`;
 

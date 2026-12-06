@@ -94,7 +94,7 @@ export default function Privacy() {
 
       <h2 id="mac">Sac Herd for Mac</h2>
       <p>
-        The native Mac app sends us nothing about you: no analytics, no telemetry, no crash reports and no push token. Like the phone app, it has no account and talks to your own machines over SSH; what it keeps (its settings and your machine list) stays on your Mac.
+        The only thing the native Mac app ever sends us is a crash report when the app crashes: no analytics, no telemetry and no push token. Like the phone app, it has no account and talks to your own machines over SSH; what it keeps (its settings and your machine list) stays on your Mac.
       </p>
       <ul>
         <li>
@@ -102,6 +102,9 @@ export default function Privacy() {
         </li>
         <li>
           herdr-core updates: when the app runs herdr-core on your Mac, it also asks, on the same clock, the Herdr team's release server (releases.herdr.dev) whether a newer herdr-core exists. That request is also a plain download and goes to them, not to us.
+        </li>
+        <li>
+          Crash reports: if the app crashes, the next time it starts it sends the saved report to this website, sacherd.sacal.dev, and then deletes it from your Mac. A report holds the error and where in the app's code it happened (the stack trace), when it happened, the app version, the macOS version, whether the Mac is Apple Silicon or Intel, and the last lines of the app's own log (its warnings and errors from that run). The error text and the log lines can contain a fragment of what the app was handling at that moment, such as a machine name or a file path. It holds no account, no device or advertising id, no keys, no terminal content and no files. We keep reports only to find and fix bugs; the IP address is used only to limit how many reports one address can send per minute and is not stored. An app you build yourself from the source code saves and sends no reports.
         </li>
       </ul>
 
@@ -206,7 +209,7 @@ export default function Privacy() {
         </li>
       </ul>
       <p>Update notices: turn notifications off in the app and its push token is deleted from this website; it also goes by itself after 60 days without the app sending it again.</p>
-      <p>Sac Herd for Mac: we hold nothing from it. What it keeps is on your Mac; delete the app to remove it.</p>
+      <p>Sac Herd for Mac: apart from crash reports (below), we hold nothing from it. What it keeps is on your Mac; delete the app to remove it.</p>
       <p>Crash reports carry nothing that identifies you, so we cannot find yours to delete it; we hold no other data about you.</p>
 
       <h2 id="site">This website</h2>
