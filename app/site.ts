@@ -11,10 +11,24 @@ export const BETA_GROUP_URL = "https://groups.google.com/g/sacherd-testers";
 export const BETA_OPTIN_URL = "https://play.google.com/apps/testing/dev.sacal.sacherd";
 /** Sac Herd for Mac (the native app): always the newest DMG (workers/mac.ts redirects to it). */
 export const MAC_DMG_URL = "https://sacherd.sacal.dev/mac/download";
-/** The same install from Terminal. */
-export const MAC_INSTALL_CMD = 'curl -fsSL -o "$TMPDIR/s.sh" https://raw.githubusercontent.com/sacalito/herdr-app/main/mac/scripts/sacherd-install.sh && sh "$TMPDIR/s.sh"';
 export const MAC_REQUIRES = "Apple silicon (M1 or newer)";
-/** The open-source desktop app Sac Herd for Mac is built on (Apache-2.0). */
+/** One line in a terminal: on Linux it sets up the apt repository and installs the package (and herdr-core);
+ *  on a Mac it installs the Mac app into ~/Applications. */
+export const INSTALL_CMD = "curl -fsSL https://sacal.dev/sacherd | bash";
+/** Sac Herd for Linux (the same desktop app): a signed apt repository served by this site (workers/apt.ts). */
+export const LINUX_REQUIRES = "Ubuntu 24.04+ or Debian 13+";
+export const LINUX_ARCHS = "amd64 and arm64";
+export const LINUX_PACKAGE = "sacherd";
+export const LINUX_APT_URL = "https://sacherd.sacal.dev/apt";
+/** The same install by hand, line by line. */
+export const LINUX_APT_SETUP = [
+  "sudo install -d /etc/apt/keyrings",
+  `sudo curl -fsSL ${LINUX_APT_URL}/sacherd.gpg -o /etc/apt/keyrings/sacherd.gpg`,
+  `echo "deb [signed-by=/etc/apt/keyrings/sacherd.gpg] ${LINUX_APT_URL} stable main" | sudo tee /etc/apt/sources.list.d/sacherd.list`,
+  `sudo apt update && sudo apt install ${LINUX_PACKAGE}`,
+];
+export const LINUX_UPDATE_CMD = "sudo apt update && sudo apt upgrade";
+/** The open-source desktop app Sac Herd for Mac and Linux is built on (Apache-2.0). */
 export const HERDR_DESKTOP_URL = "https://github.com/herdrdev/herdr-app";
 export const APK_URL = "https://github.com/sacalito/herdr-app/releases/latest";
 export const SOURCE_URL = "https://github.com/sacalito/herdr-app";
@@ -27,8 +41,8 @@ export const HERDR_WEB_URL = "https://github.com/sacalito/herdr-web";
 
 export const PUBLISHER = "MB Smart Filtering LLC";
 export const UNOFFICIAL = "Unofficial. Not made by or affiliated with the Herdr team. Herdr, its name and logo belong to them.";
-export const POLICY_DATE = "2026-12-06";
-export const POLICY_DATE_TEXT = "December 6, 2026";
+export const POLICY_DATE = "2026-12-07";
+export const POLICY_DATE_TEXT = "December 7, 2026";
 
 const OG_IMAGE = `${SITE_URL}/og.png`;
 

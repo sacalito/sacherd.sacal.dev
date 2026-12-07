@@ -35,3 +35,8 @@ export function IconApple({ size = 20 }: { size?: number }) {
   );
 }
 export const IconPlus = make(<><path d="M5 12h14" /><path d="M12 5v14" /></>);
+export const IconCopy = make(<><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></>);
+export const IconCheck = make(<path d="M20 6 9 17l-5-5" />);
+// Drawn for this site (not Lucide): a penguin for Linux, a robot head for Android.
+export const IconLinux = make(<><path d="M12 2.5c-2.4 0-3.9 1.9-3.9 4.5 0 1.6-.6 2.9-1.6 4.4-1.2 1.9-2 3.8-2 5.6 0 2.7 3 4.5 7.5 4.5s7.5-1.8 7.5-4.5c0-1.8-.8-3.7-2-5.6-1-1.5-1.6-2.8-1.6-4.4 0-2.6-1.5-4.5-3.9-4.5z" /><path d="M12 11.5c-1.9 0-3.1 1.9-3.1 4.3 0 1.9 1.3 3.2 3.1 3.2s3.1-1.3 3.1-3.2c0-2.4-1.2-4.3-3.1-4.3z" /><path d="M10.4 6.6h.01M13.6 6.6h.01" /><path d="m10.800 8.700 1.200.8 1.200-.8" /></>);
+export const IconAndroid = make(<><path d="M3.5 18a8.5 8.5 0 0 1 17 0z" /><path d="m7.200 6.200 1.700 3M16.800 6.200l-1.700 3" /><path d="M8.500 14h.01M15.500 14h.01" /></>);

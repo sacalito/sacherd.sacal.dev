@@ -1,13 +1,13 @@
 import { Link } from "react-router";
-import { Downloads, Phone, Shell } from "../components/chrome";
-import { IconBell, IconCloud, IconCode, IconDirect, IconDownload, IconFace, IconFolder, IconGrid, IconKey, IconLaptop, IconOut, IconPhone, IconPlus, IconServer, IconTerminal } from "../components/icons";
-import { APK_URL, APP_STORE_URL, BETA_GROUP_URL, BETA_OPTIN_URL, HERDR_CORE_URL, HERDR_DESKTOP_URL, HERDR_WEB_URL, MAC_DMG_URL, MAC_INSTALL_CMD, MAC_REQUIRES, SOURCE_URL, TAGLINE, UNOFFICIAL, pageMeta } from "../site";
+import { CopyCode, DownloadCards, Downloads, Phone, Shell } from "../components/chrome";
+import { IconBell, IconCloud, IconCode, IconDirect, IconDownload, IconFace, IconFolder, IconGrid, IconKey, IconLaptop, IconLinux, IconOut, IconPhone, IconPlus, IconServer, IconTerminal } from "../components/icons";
+import { APK_URL, APP_STORE_URL, BETA_GROUP_URL, BETA_OPTIN_URL, HERDR_CORE_URL, HERDR_DESKTOP_URL, HERDR_WEB_URL, INSTALL_CMD, LINUX_APT_SETUP, LINUX_ARCHS, LINUX_PACKAGE, LINUX_REQUIRES, LINUX_UPDATE_CMD, MAC_DMG_URL, MAC_REQUIRES, SOURCE_URL, TAGLINE, UNOFFICIAL, pageMeta } from "../site";
 
 export function meta() {
   return pageMeta({
     title: "Sac Herd · Your coding agents, in your pocket",
     description:
-      "Sac Herd is a native iPhone, iPad and Android app for herdr-core, now with a native Mac app too. Chat with Claude Code and Codex, answer permission prompts, start new agents, open the live terminal and your files, and get a push when one needs you. Over SSH with your own key.",
+      "Sac Herd is a native iPhone, iPad and Android app for herdr-core, with a native desktop app for Mac and now Linux. Chat with Claude Code and Codex, answer permission prompts, start new agents, open the live terminal and your files, and get a push when one needs you. Over SSH with your own key.",
     path: "/",
   });
 }
@@ -37,7 +37,7 @@ const MORE = [
   { title: "Share from any app", text: "Send text, a link, a photo or a file to an agent from the share sheet of any app." },
   { title: "Widget and Live Activity", text: "Who needs you and who is working, on the home screen and the lock screen." },
   { title: "Back where you were", text: "The app opens on the last screen right away and reconnects by itself after the phone slept." },
-  { title: "Updates by themselves", text: "Improvements to the app arrive over the air on iPhone, iPad, Mac and Android. No store visit." },
+  { title: "Updates by themselves", text: "Improvements to the app arrive over the air on iPhone, iPad, Mac and Android. No store visit. On Linux they come through apt." },
 ] as const;
 
 const THEMES = [
@@ -57,7 +57,7 @@ const KEYS = [
 ] as const;
 
 const MAC = [
-  { Icon: IconLaptop, tint: "ico-purple", title: "This computer is your Mac", text: "Your Mac is a machine of its own, with its own terminals. Start an agent right where you sit." },
+  { Icon: IconLaptop, tint: "ico-purple", title: "This computer is a machine too", text: "Your Mac or Linux desktop is a machine of its own, with its own terminals. Start an agent right where you sit." },
   { Icon: IconServer, tint: "ico-green", title: "Your other machines, over SSH", text: "Add the machines you work on and open their spaces, agents and live terminals in the same window." },
   { Icon: IconDirect, tint: "ico-blue", title: "The same spaces everywhere", text: "The machine list can come from the hub your phone app and herdr-web already use, so all three show the same spaces." },
   { Icon: IconGrid, tint: "ico-red", title: "Your order, at a glance", text: "Rearrange your spaces the way you like, and see each machine's RAM and disk without opening anything." },
@@ -127,7 +127,7 @@ export default function Home() {
             <div className="hero-copy">
               <img className="hero-cat" src="/cat.webp" width={96} height={96} alt="The Sac Herd mascot: a grey kitten with a purple collar and a terminal prompt tag." />
               <p className="eyebrow">
-                <span className="dot dot-green" /> Sac Herd for iPhone, iPad, Mac and Android
+                <span className="dot dot-green" /> Sac Herd for iPhone, iPad, Android, Mac and Linux
               </p>
               <h1>
                 Your coding agents, <span className="accent">in your pocket.</span>
@@ -267,7 +267,7 @@ export default function Home() {
                   </span>
                   <h3>Made for iPad</h3>
                   <p>
-                    Spaces and agents in a sidebar, the chat or terminal beside it, resizable with Stage Manager. On a Mac, use the native <a href="#mac">Sac Herd for Mac</a>. With a keyboard, the shortcuts you expect:
+                    Spaces and agents in a sidebar, the chat or terminal beside it, resizable with Stage Manager. On a Mac or a Linux desktop, use the native <a href="#mac">desktop app</a>. With a keyboard, the shortcuts you expect:
                   </p>
                   <ul className="tags tags-keys">
                     {KEYS.map(([k, what]) => (
@@ -348,16 +348,16 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Sac Herd for Mac */}
+        {/* Sac Herd for Mac and Linux (the desktop app) */}
         <section className="band" id="mac">
           <div className="wrap">
             <div className="head reveal">
               <p className="eyebrow">
-                <span className="dot dot-green" /> New: Sac Herd for Mac
+                <span className="dot dot-green" /> New: now on Linux
               </p>
-              <h2>Now a native app on your Mac</h2>
+              <h2>A native app on your Mac or Linux desktop</h2>
               <p className="lead">
-                Your machines, spaces, agents and live terminals in a native Mac window. For Macs with {MAC_REQUIRES}. Built on the open-source <a href={HERDR_DESKTOP_URL}>Herdr desktop app</a> (Apache-2.0).
+                Your machines, spaces, agents and live terminals in a native window. For Macs with {MAC_REQUIRES}, and now for Linux on {LINUX_REQUIRES}. Built on the open-source <a href={HERDR_DESKTOP_URL}>Herdr desktop app</a> (Apache-2.0).
               </p>
             </div>
             <div className="bento">
@@ -371,23 +371,35 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <div className="mac-get reveal">
-              <div className="mac-get-main">
-                <a className="btn btn-solid btn-store" href={MAC_DMG_URL}>
-                  <IconDownload size={20} />
-                  <span>Download for Mac</span>
-                </a>
-                <p>
-                  Always the newest version, as a disk image (.dmg). After that it updates itself: it checks for a new version and restarts into it.
-                </p>
+            <div className="desk-get reveal">
+              <div className="desk-cols">
+                <div className="desk-col">
+                  <h3>
+                    <IconLaptop size={20} /> Mac
+                  </h3>
+                  <p>For Macs with {MAC_REQUIRES}. Always the newest version, as a disk image (.dmg). After that it updates itself: it checks for a new version and restarts into it.</p>
+                  <a className="btn btn-solid" href={MAC_DMG_URL}>
+                    <IconDownload size={20} />
+                    <span>Download for Mac</span>
+                  </a>
+                </div>
+                <div className="desk-col" id="linux">
+                  <h3>
+                    <IconLinux size={20} /> Linux <span className="dl-new dl-new-inline">New</span>
+                  </h3>
+                  <p>
+                    For {LINUX_REQUIRES}, on {LINUX_ARCHS}. Installed from a signed apt repository as the package <code>{LINUX_PACKAGE}</code>, so updates come with <code>apt upgrade</code>.
+                  </p>
+                  <a className="btn btn-solid" href="#install">
+                    <IconTerminal size={20} />
+                    <span>Install on Linux</span>
+                  </a>
+                </div>
               </div>
-              <p className="mac-get-or">Or install it from Terminal:</p>
-              <pre className="code" tabIndex={0}>
-                <span className="c-dim">$ </span>
-                {MAC_INSTALL_CMD}
-              </pre>
-              <p className="mac-get-or">
-                First time and macOS cannot verify the developer? System Settings &gt; Privacy &amp; Security &gt; Open Anyway, once. More in <Link to="/support#mac">support</Link>.
+              <p className="desk-or">Or install either one from a terminal, with the same line:</p>
+              <CopyCode lines={[INSTALL_CMD]} label="the install command" />
+              <p className="desk-or">
+                On Linux the app needs a Vulkan driver, and macOS may ask you to allow the app the first time. Both are covered in <Link to="/support#mac">support</Link>.
               </p>
             </div>
           </div>
@@ -536,13 +548,8 @@ export default function Home() {
               <img className="cta-cat" src="/cat.webp" width={132} height={132} alt="" loading="lazy" />
               <h2>Get Sac Herd</h2>
               <p className="lead">{TAGLINE} Free and open source.</p>
-              <Downloads center />
+              <DownloadCards />
               <div className="cta-notes">
-                {APP_STORE_URL === "" && (
-                  <p>
-                    <b>iPhone and iPad:</b> the App Store release is on its way. The link will appear here.
-                  </p>
-                )}
                 <details id="mac-install">
                   <summary>How to install Sac Herd for Mac</summary>
                   <ol>
@@ -553,8 +560,26 @@ export default function Home() {
                     <li>Open Sac Herd. If macOS says it cannot verify the developer, open System Settings &gt; Privacy &amp; Security and click Open Anyway, once.</li>
                   </ol>
                   <p>
-                    <b>Updates:</b> the app checks for a new version by itself and restarts into it. Prefer Terminal? The install line is in the <Link to="/#mac">Mac section</Link>.
+                    <b>Updates:</b> the app checks for a new version by itself and restarts into it. Prefer Terminal? The one line above installs it too.
                   </p>
+                </details>
+                <details id="linux-install">
+                  <summary>How to install Sac Herd for Linux</summary>
+                  <p>
+                    For {LINUX_REQUIRES}, on {LINUX_ARCHS}. The one line above does all of it, and adds herdr-core if the machine has none. To set up the apt repository by hand instead:
+                  </p>
+                  <CopyCode lines={LINUX_APT_SETUP} label="the apt setup commands" />
+                  <ul>
+                    <li>
+                      The app needs <a href={HERDR_CORE_URL}>herdr-core</a> on the machine (the one-line install adds it) and a Vulkan driver.
+                    </li>
+                    <li>
+                      Open it from the app menu as <b>Sac Herd</b>, or from a terminal with <span className="mono">{LINUX_PACKAGE}</span>.
+                    </li>
+                    <li>
+                      <b>Updates</b> come through apt, with the rest of your system: <span className="mono">{LINUX_UPDATE_CMD}</span>. The app does not update itself on Linux.
+                    </li>
+                  </ul>
                 </details>
                 <details id="android-beta">
                   <summary>Join the Android beta on Google Play</summary>

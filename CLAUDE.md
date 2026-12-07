@@ -20,10 +20,10 @@ custom domain `sacherd.sacal.dev`.
 
 | Path | What |
 |---|---|
-| `app/site.ts` | Every shared URL and fact: `APP_STORE_URL` (empty = App Store button hidden), `MAC_DMG_URL` + `MAC_INSTALL_CMD` (Sac Herd for Mac), APK, source, issues, dates, `pageMeta()` |
+| `app/site.ts` | Every shared URL and fact: `APP_STORE_URL` (empty = App Store button hidden), `MAC_DMG_URL` (Sac Herd for Mac), `INSTALL_CMD` (the one-line install, Mac + Linux), `LINUX_*` (Sac Herd for Linux: apt repository, setup lines), APK, source, issues, dates, `pageMeta()` |
 | `app/routes.ts` | The list of pages |
 | `app/routes/` | `home.tsx`, `privacy.tsx`, `support.tsx`, `terms.tsx`, `not-found.tsx` (catch-all, status 404) |
-| `app/components/` | `chrome.tsx` (header, footer, download buttons, phone frame, text page layout), `icons.tsx`, `not-found.tsx` |
+| `app/components/` | `chrome.tsx` (header, footer, `Downloads` = hero buttons, `DownloadCards` = platform cards of home `#download`, `CopyCode` = command block with Copy, phone frame, text page layout), `icons.tsx`, `not-found.tsx` |
 | `app/app.css` | All styles. Colors are tokens on `:root`: the app's atom-one-dark, and its paper theme under `prefers-color-scheme: light` |
 | `public/` | `shots/*.webp` (app screenshots, 780 px wide, demo data), `cat.webp` + icons (from herdr-app `assets/icon.png`), `og.png` (1200x630), `robots.txt`, `sitemap.xml`, `site.webmanifest` |
 | `workers/app.ts` | The Worker: `/updates/*` -> `workers/ota.ts`, `/crashes*` -> `workers/crashes.ts`, the rest -> React Router; security headers on all |
@@ -54,6 +54,9 @@ token file named in `CF_TOKEN_FILE`, or wrangler's saved login (`bunx wrangler l
   `MAC_DMG_URL` = `/mac/download`, which follows the newest release: nothing to change here for a new version, but
   the release must be published with `--dmg` (a release without one makes the link 404). Mac facts live in home
   `#mac` + `#mac-install`, support `#mac` and privacy `#mac` (no analytics or telemetry; crash reports only, since 2026-12-06).
+- **Linux (since 2026-12-07):** the same desktop app from the apt repository (`workers/apt.ts`); nothing to change for a new
+  version. Linux facts live in `LINUX_*` + `INSTALL_CMD` (`app/site.ts`), home `#mac` (`#linux`) + `#download`
+  (`#install`, `#linux-install`), support `#linux` and privacy `#linux` (sends us nothing: no crash reports, no telemetry).
 - **New page:** add the route file, list it in `app/routes.ts` and in `public/sitemap.xml`, use `pageMeta()`.
 - **New screenshot:** 780 px wide WebP in `public/shots/`, shown with `<Phone shot="name" h={height} />`.
 - **New app icon:** regenerate `public/cat.webp` (360), `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` (180), `favicon.ico` and `og.png`.

@@ -59,7 +59,7 @@ export default function Privacy() {
 
       <h2 id="who">Who this policy is from</h2>
       <p>
-        Sac Herd is an open source app (<a href={SOURCE_URL}>source code</a>). It is published on the App Store by {PUBLISHER}. "We" in this policy means the people who make and publish the app. This policy covers the Sac Herd app for iPhone, iPad and Android, Sac Herd for Mac (<a href="#mac">below</a>), and this website.
+        Sac Herd is an open source app (<a href={SOURCE_URL}>source code</a>). It is published on the App Store by {PUBLISHER}. "We" in this policy means the people who make and publish the app. This policy covers the Sac Herd app for iPhone, iPad and Android, Sac Herd for Mac (<a href="#mac">below</a>), Sac Herd for Linux (<a href="#linux">below</a>), and this website.
       </p>
       <p>{UNOFFICIAL}</p>
 
@@ -105,6 +105,22 @@ export default function Privacy() {
         </li>
         <li>
           Crash reports: if the app crashes, the next time it starts it sends the saved report to this website, sacherd.sacal.dev, and then deletes it from your Mac. A report holds the error and where in the app's code it happened (the stack trace), when it happened, the app version, the macOS version, whether the Mac is Apple Silicon or Intel, and the last lines of the app's own log (its warnings and errors from that run). The error text and the log lines can contain a fragment of what the app was handling at that moment, such as a machine name or a file path. It holds no account, no device or advertising id, no keys, no terminal content and no files. We keep reports only to find and fix bugs; the IP address is used only to limit how many reports one address can send per minute and is not stored. An app you build yourself from the source code saves and sends no reports.
+        </li>
+      </ul>
+
+      <h2 id="linux">Sac Herd for Linux</h2>
+      <p>
+        Sac Herd for Linux is the same desktop app, and it sends us nothing at all: no crash reports, no analytics, no telemetry and no push token. Like the other apps, it has no account and talks to your own machines over SSH; what it keeps (its settings and your machine list) stays on your computer.
+      </p>
+      <ul>
+        <li>
+          Install and updates: the app comes from an apt repository on this website, sacherd.sacal.dev (<code>/apt</code>), and it does not update itself. Your system's package manager fetches the package list and the package from here when you install it, when you run <code>apt update</code> or <code>apt upgrade</code>, or when your system checks for updates on its own schedule. These are plain download requests: they carry no account, no id and nothing about you, your machines or how you use the app. We do not log or store them; like any website, Cloudflare (which hosts it) sees your IP address to answer them.
+        </li>
+        <li>
+          The one-line install: the script is downloaded from sacal.dev. On Linux it then does the same apt setup; on a Mac it downloads the Mac installer from GitHub and the app from this website. If the machine has no herdr-core, it also downloads the Herdr team's installer from their release server (releases.herdr.dev). That request goes to them, not to us.
+        </li>
+        <li>
+          herdr-core updates: when the app runs herdr-core on your computer, it asks the Herdr team's release server (releases.herdr.dev), when it opens and about twice an hour, whether a newer herdr-core exists. That request is a plain download and goes to them, not to us.
         </li>
       </ul>
 
@@ -181,7 +197,7 @@ export default function Privacy() {
 
       <h2 id="third">Third parties, tracking and sale of data</h2>
       <p>
-        We share nothing with third parties: crash reports and update-notice push tokens stay with us (stored on Cloudflare, which hosts this website); an update notice itself is delivered by Apple's or Google's push service. The app contains no third-party SDKs that collect data. It does not track you across apps or websites, and no data is sold. In the App Store and Google Play privacy forms this is declared as crash data (diagnostics), collected for app functionality, not linked to you and not used for tracking.
+        We share nothing with third parties: crash reports and update-notice push tokens stay with us (stored on Cloudflare, which hosts this website); an update notice itself is delivered by Apple's or Google's push service. The app contains no third-party SDKs that collect data. It does not track you across apps or websites, and no data is sold. The Linux app sends us nothing. In the App Store and Google Play privacy forms this is declared as crash data (diagnostics), collected for app functionality, not linked to you and not used for tracking.
       </p>
       <p>
         Apple and Google may collect their own information when you download an app or if you agreed to share diagnostics with developers in your device settings. That is between you and them, under their privacy policies, and you can turn it off in your device settings.
@@ -210,6 +226,9 @@ export default function Privacy() {
       </ul>
       <p>Update notices: turn notifications off in the app and its push token is deleted from this website; it also goes by itself after 60 days without the app sending it again.</p>
       <p>Sac Herd for Mac: apart from crash reports (below), we hold nothing from it. What it keeps is on your Mac; delete the app to remove it.</p>
+      <p>
+        Sac Herd for Linux: we hold nothing from it. What it keeps is on your computer; remove the package (<code>sudo apt remove sacherd</code>) and its settings folder to delete it.
+      </p>
       <p>Crash reports carry nothing that identifies you, so we cannot find yours to delete it; we hold no other data about you.</p>
 
       <h2 id="site">This website</h2>
