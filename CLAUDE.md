@@ -31,6 +31,7 @@ custom domain `sacherd.sacal.dev`.
 | `workers/auth.ts` | Bearer token check (constant time), shared by both |
 | `workers/ota.ts` | OTA update server (expo-updates protocol v1) on R2 bucket `sacherd-updates` |
 | `workers/mac.ts` | Update feed of the native Mac app (herdr-app `mac/`): `/mac/app/latest.json` + `/mac/app/<version>/<file>.tar.gz` (the app's updates) and `<file>.dmg` (first installs) on R2 `mac/`, PUT with Bearer OTA_PUBLISH_TOKEN, latest.json last (refused while its targets or its optional `"dmg"` are missing). `GET /mac/download` = 302 to latest.json's `dmg` (404 while there is none). Publisher: herdr-app `mac/scripts/sacherd-publish.sh [--dmg <file.dmg>] <tarball>` |
+| `workers/apt.ts` | apt repository of Sac Herd for Linux (2026-12-07): `/apt/sacherd.gpg`, `/apt/dists/stable/...` (InRelease written last, Acquire-By-Hash), `/apt/pool/main/s/sacherd/*.deb` on R2 `apt/`, PUT with Bearer OTA_PUBLISH_TOKEN, strict path list. Publisher: herdr-app `mac/scripts/sacherd-apt-publish.sh` (CI job `linux` in `mac-release.yml`) |
 | `workers/push.ts` | "Sac Herd update ready" pushes (APNs + FCM) after a publish, `/updates/devices` |
 | `scripts/deploy.sh` | Deploy (below) |
 
