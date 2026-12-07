@@ -105,7 +105,7 @@ export default function Support() {
             <strong>Open it:</strong> it is in the app menu as "Sac Herd". From a terminal: <code>{LINUX_PACKAGE}</code>.
           </p>
           <p>
-            <strong>Updates:</strong> through apt, with the rest of your system: <code>{LINUX_UPDATE_CMD}</code>. The app does not update itself on Linux.
+            <strong>Updates:</strong> through apt. The one-line install adds an hourly timer that upgrades Sac Herd only (<code>sacherd-update.timer</code>); otherwise <code>{LINUX_UPDATE_CMD}</code>. Close and reopen the app to use a new version.
           </p>
           <p>
             <strong>The window stays empty or the app does not start?</strong> Check that the machine has a working Vulkan driver (<code>vulkaninfo --summary</code> from the package <code>vulkan-tools</code>), then start <code>{LINUX_PACKAGE}</code> from a terminal to see its messages.

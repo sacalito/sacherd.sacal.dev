@@ -388,7 +388,7 @@ export default function Home() {
                     <IconLinux size={20} /> Linux <span className="dl-new dl-new-inline">New</span>
                   </h3>
                   <p>
-                    For {LINUX_REQUIRES}, on {LINUX_ARCHS}. Installed from a signed apt repository as the package <code>{LINUX_PACKAGE}</code>, so updates come with <code>apt upgrade</code>.
+                    For {LINUX_REQUIRES}, on {LINUX_ARCHS}. Installed from a signed apt repository as the package <code>{LINUX_PACKAGE}</code>, so updates come through apt (the one-line install upgrades it every hour).
                   </p>
                   <a className="btn btn-solid" href="#install">
                     <IconTerminal size={20} />
@@ -577,7 +577,7 @@ export default function Home() {
                       Open it from the app menu as <b>Sac Herd</b>, or from a terminal with <span className="mono">{LINUX_PACKAGE}</span>.
                     </li>
                     <li>
-                      <b>Updates</b> come through apt, with the rest of your system: <span className="mono">{LINUX_UPDATE_CMD}</span>. The app does not update itself on Linux.
+                      <b>Updates</b> come through apt: the one-line install upgrades Sac Herd every hour; by hand, <span className="mono">{LINUX_UPDATE_CMD}</span>.
                     </li>
                   </ul>
                 </details>
